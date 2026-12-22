@@ -9,6 +9,7 @@ import {
   PlayerStatus,
   RoomState,
 } from '../../../shared/types';
+import { TeamLogo, resolveOriginTeamId } from './TeamLogo';
 
 interface AvailablePlayersPanelProps {
   roomState: RoomState;
@@ -166,6 +167,7 @@ export function AvailablePlayersPanel({
             const blockedByImportLimit =
               importLimitReached && player.estatus === 'Importado';
             const disabled = !canPickNow || blockedByImportLimit;
+            const originId = resolveOriginTeamId(player.equipo_origen);
 
             return (
               <div
@@ -194,8 +196,9 @@ export function AvailablePlayersPanel({
                       {player.estatus === 'Importado' ? 'IMP' : 'NAT'}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                    {player.equipo_origen}
+                  <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    {originId && <TeamLogo teamId={originId} size="xs" />}
+                    <span className="truncate">{player.equipo_origen}</span>
                   </div>
                 </div>
 
@@ -234,9 +237,12 @@ export function AvailablePlayersPanel({
                 {confirmPlayer.posicion} · {confirmPlayer.equipo_origen} ·{' '}
                 <strong>{confirmPlayer.estatus}</strong>
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
-                Para: <strong>{LIDOM_TEAMS[currentSlot.teamId].name}</strong>
-              </p>
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <TeamLogo teamId={currentSlot.teamId} size="md" />
+                <span>
+                  Para: <strong className="text-slate-900 dark:text-slate-100">{LIDOM_TEAMS[currentSlot.teamId].name}</strong>
+                </span>
+              </div>
             </div>
 
             <div className="flex items-center justify-end gap-2">

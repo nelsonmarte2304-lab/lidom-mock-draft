@@ -96,7 +96,19 @@ function truncateText(ctx: CanvasRenderingContext2D, text: string, maxWidth: num
   return `${truncated}…`;
 }
 
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 export async function generateDraftImageBlob(state: RoomState): Promise<Blob> {
+  const teamLogos = await Promise.all(
+    state.teams.map((slot) => loadImage(`/logos/${slot.teamId}.svg`)),
+  );
   const width = 1600;
   const height = 1140;
   const canvas = document.createElement('canvas');
@@ -146,19 +158,24 @@ export async function generateDraftImageBlob(state: RoomState): Promise<Blob> {
     ctx.strokeStyle = team.color;
     ctx.stroke();
 
-    // Accent bar
-    drawRoundedRect(ctx, x + 12, topHeaderY + 14, 6, 36, 3);
-    ctx.fillStyle = team.color;
-    ctx.fill();
+    const logoImg = teamLogos[colIdx];
+    if (logoImg) {
+      ctx.drawImage(logoImg, x + 12, topHeaderY + 10, 44, 44);
+    } else {
+      drawRoundedRect(ctx, x + 12, topHeaderY + 14, 6, 36, 3);
+      ctx.fillStyle = team.color;
+      ctx.fill();
+    }
 
+    const textOffsetX = logoImg ? x + 66 : x + 28;
     ctx.fillStyle = '#0F172A';
-    ctx.font = '700 20px Inter, system-ui, sans-serif';
-    ctx.fillText(`${slot.seed}° ${team.name}`, x + 28, topHeaderY + 34);
+    ctx.font = '700 19px Inter, system-ui, sans-serif';
+    ctx.fillText(truncateText(ctx, `${slot.seed}° ${team.name}`, colW - (textOffsetX - x) - 10), textOffsetX, topHeaderY + 32);
 
     const counts = getTeamCounts(state.picks, slot.teamId);
     ctx.fillStyle = '#64748B';
     ctx.font = '600 14px Inter, system-ui, sans-serif';
-    ctx.fillText(`NAT: ${counts.natives}/3+  ·  IMP: ${counts.imports}/3`, x + 28, topHeaderY + 54);
+    ctx.fillText(`NAT: ${counts.natives}/3+  ·  IMP: ${counts.imports}/3`, textOffsetX, topHeaderY + 52);
   });
 
   // Rows

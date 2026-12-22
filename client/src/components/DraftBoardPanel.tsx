@@ -1,5 +1,6 @@
 import { TOTAL_ROUNDS, buildDraftSchedule, getCurrentSlot } from '../../../shared/rules';
 import { LIDOM_TEAMS, RoomState } from '../../../shared/types';
+import { TeamLogo } from './TeamLogo';
 
 interface DraftBoardPanelProps {
   roomState: RoomState;
@@ -34,10 +35,7 @@ export function DraftBoardPanel({ roomState }: DraftBoardPanelProps) {
                   key={slot.teamId}
                   className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 flex items-center gap-2"
                 >
-                  <span
-                    className="w-2 h-6 rounded-full shrink-0"
-                    style={{ backgroundColor: team.color }}
-                  />
+                  <TeamLogo teamId={slot.teamId} size="md" />
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
                       {slot.seed}° {team.id}

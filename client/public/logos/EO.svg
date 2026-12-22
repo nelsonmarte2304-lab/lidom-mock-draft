@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="eo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16A34A" />
+      <stop offset="100%" stop-color="#14532D" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#eo-grad)" />
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.92" />
+  <polygon
+    points="32,10 34.9,17.2 42.6,17.5 36.5,22.3 38.6,29.8 32,25.5 25.4,29.8 27.5,22.3 21.4,17.5 29.1,17.2"
+    fill="#FACC15"
+  />
+  <text
+    x="32"
+    y="49"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="Arial Black, Impact, system-ui, sans-serif"
+    font-weight="900"
+    font-size="18"
+    letter-spacing="1"
+  >EO</text>
+</svg>

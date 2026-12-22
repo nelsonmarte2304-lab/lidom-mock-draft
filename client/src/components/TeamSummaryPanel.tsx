@@ -1,5 +1,6 @@
 import { MAX_IMPORTS_PER_TEAM, MIN_NATIVES_PER_TEAM, TOTAL_ROUNDS, getTeamCounts } from '../../../shared/rules';
 import { LIDOM_TEAMS, RoomState } from '../../../shared/types';
+import { TeamLogo } from './TeamLogo';
 
 interface TeamSummaryPanelProps {
   roomState: RoomState;
@@ -30,10 +31,7 @@ export function TeamSummaryPanel({ roomState }: TeamSummaryPanelProps) {
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    className="w-2 h-6 rounded-full shrink-0"
-                    style={{ backgroundColor: team.color }}
-                  />
+                  <TeamLogo teamId={slot.teamId} size="md" />
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
                       {slot.seed}° {team.name}

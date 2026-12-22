@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Moon, Sun, Users, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { getSavedUserName } from '../hooks/useDraftRoom';
+import { ALL_TEAM_IDS } from '../../../shared/types';
+import { TeamLogo } from './TeamLogo';
 
 interface HomeViewProps {
   initialCode?: string;
@@ -94,6 +96,11 @@ export function HomeView({
             Crea una sala privada, comparte el código con tus amigos y realiza el mock draft
             oficial de 6 rondas con reloj sincronizado y control automático de Nativos e Importados.
           </p>
+          <div className="mt-4 flex items-center gap-2.5 flex-wrap">
+            {ALL_TEAM_IDS.map((teamId) => (
+              <TeamLogo key={teamId} teamId={teamId} size="md" />
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">

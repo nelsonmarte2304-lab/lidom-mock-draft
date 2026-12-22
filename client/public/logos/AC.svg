@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ac-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#CA8A04" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#ac-grad)" />
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#111827" stroke-width="2.2" stroke-opacity="0.9" />
+  <path
+    d="M15 21 C21 14, 27 16, 32 22 C37 16, 43 14, 49 21 C44 21, 39 23, 35 27 L32 24 L29 27 C25 23, 20 21, 15 21 Z"
+    fill="#111827"
+  />
+  <text
+    x="32"
+    y="49"
+    text-anchor="middle"
+    fill="#111827"
+    font-family="Arial Black, Impact, system-ui, sans-serif"
+    font-weight="900"
+    font-size="18"
+    letter-spacing="1"
+  >AC</text>
+</svg>

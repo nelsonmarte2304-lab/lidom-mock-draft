@@ -14,6 +14,7 @@ import {
 import { TOTAL_PICKS, getUpcomingSlots } from '../../../shared/rules';
 import { DraftSlot, LIDOM_TEAMS, RoomState } from '../../../shared/types';
 import { useTheme } from '../context/ThemeContext';
+import { TeamLogo } from './TeamLogo';
 
 interface TopDraftBarProps {
   roomState: RoomState;
@@ -72,10 +73,7 @@ export function TopDraftBar({
           <div className="flex items-center gap-3 min-w-0">
             {currentSlot && currentTeam ? (
               <div className="flex items-center gap-2.5 min-w-0">
-                <span
-                  className="w-2.5 h-9 rounded-full shrink-0"
-                  style={{ backgroundColor: currentTeam.color }}
-                />
+                <TeamLogo teamId={currentSlot.teamId} size="lg" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -114,10 +112,7 @@ export function TopDraftBar({
                       key={slot.overallPick}
                       className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300"
                     >
-                      <span
-                        className="w-1.5 h-1.5 rounded-full"
-                        style={{ backgroundColor: t.color }}
-                      />
+                      <TeamLogo teamId={slot.teamId} size="xs" />
                       #{slot.overallPick} {t.id}
                     </span>
                   );
@@ -192,10 +187,7 @@ export function TopDraftBar({
                       key={slot.overallPick}
                       className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono font-semibold text-slate-700 dark:text-slate-300 shrink-0"
                     >
-                      <span
-                        className="w-1.5 h-1.5 rounded-full"
-                        style={{ backgroundColor: t.color }}
-                      />
+                      <TeamLogo teamId={slot.teamId} size="xs" />
                       #{slot.overallPick} {t.id}
                     </span>
                   );

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="le-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#991B1B" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#le-grad)" />
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.92" />
+  <path
+    d="M19 26 L22 14 L28.5 20 L32 12 L35.5 20 L42 14 L45 26 Z"
+    fill="#FFFFFF"
+    fill-opacity="0.95"
+  />
+  <rect x="19" y="27.5" width="26" height="2.5" rx="1.2" fill="#FDE047" />
+  <text
+    x="32"
+    y="49"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="Arial Black, Impact, system-ui, sans-serif"
+    font-weight="900"
+    font-size="18"
+    letter-spacing="1"
+  >LE</text>
+</svg>

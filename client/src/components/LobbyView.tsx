@@ -18,6 +18,7 @@ import { LIDOM_ROUND_ORDER } from '../../../shared/rules';
 import { ALL_TEAM_IDS, LIDOM_TEAMS, RoomState, TeamId } from '../../../shared/types';
 import { useTheme } from '../context/ThemeContext';
 import { PlayerPoolModal } from './PlayerPoolModal';
+import { TeamLogo } from './TeamLogo';
 
 interface LobbyViewProps {
   roomState: RoomState;
@@ -194,10 +195,7 @@ export function LobbyView({
                       <span className="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-mono text-xs font-bold text-slate-700 dark:text-slate-300 shrink-0">
                         {slot.seed}°
                       </span>
-                      <span
-                        className="w-2.5 h-8 rounded-full shrink-0"
-                        style={{ backgroundColor: team.color }}
-                      />
+                      <TeamLogo teamId={slot.teamId} size="lg" />
 
                       {isHost ? (
                         <div className="flex items-center gap-2 flex-wrap">
@@ -314,13 +312,23 @@ export function LobbyView({
                       <div className="font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Ronda {rIdx + 1}
                       </div>
-                      <div className="font-mono text-slate-500 dark:text-slate-400">
-                        {order
-                          .map((seed) => {
-                            const t = roomState.teams.find((x) => x.seed === seed);
-                            return t ? t.teamId : `${seed}°`;
-                          })
-                          .join(' → ')}
+                      <div className="flex items-center gap-1 flex-wrap font-mono text-slate-500 dark:text-slate-400">
+                        {order.map((seed, sIdx) => {
+                          const t = roomState.teams.find((x) => x.seed === seed);
+                          return (
+                            <span key={seed} className="inline-flex items-center gap-1">
+                              {t ? (
+                                <>
+                                  <TeamLogo teamId={t.teamId} size="xs" />
+                                  <span>{t.teamId}</span>
+                                </>
+                              ) : (
+                                <span>{seed}°</span>
+                              )}
+                              {sIdx < order.length - 1 && <span className="text-slate-400">→</span>}
+                            </span>
+                          );
+                        })}
                       </div>
                     </div>
                   ))}
@@ -437,12 +445,13 @@ export function LobbyView({
                           ownedTeams.map((tid) => (
                             <span
                               key={tid}
-                              className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded"
                               style={{
                                 backgroundColor: LIDOM_TEAMS[tid].softBg,
                                 color: LIDOM_TEAMS[tid].color,
                               }}
                             >
+                              <TeamLogo teamId={tid} size="xs" />
                               {tid}
                             </span>
                           ))
