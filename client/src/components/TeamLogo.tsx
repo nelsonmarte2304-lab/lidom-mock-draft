@@ -3,6 +3,15 @@ import { LIDOM_TEAMS, TeamId } from '../../../shared/types';
 
 type LogoSize = 'xs' | 'sm' | 'md' | 'lg';
 
+export const TEAM_LOGO_SRC: Record<TeamId, string> = {
+  EO: '/logos/EO.png',
+  LE: '/logos/LE.png',
+  TL: '/logos/TL.jpg',
+  AC: '/logos/AC.png',
+  GC: '/logos/GC.png',
+  TE: '/logos/TE.png',
+};
+
 interface TeamLogoProps {
   teamId: TeamId;
   size?: LogoSize;
@@ -18,13 +27,19 @@ const SIZE_CLASSES: Record<LogoSize, string> = {
 
 export function TeamLogo({ teamId, size = 'md', className = '' }: TeamLogoProps) {
   const team = LIDOM_TEAMS[teamId];
+  const isEagle = teamId === 'AC';
+
   return (
     <img
-      src={`/logos/${teamId}.svg`}
+      src={TEAM_LOGO_SRC[teamId]}
       alt={team.name}
       title={team.name}
       draggable={false}
-      className={`${SIZE_CLASSES[size]} shrink-0 select-none rounded-full shadow-sm object-contain ${className}`}
+      className={`${SIZE_CLASSES[size]} shrink-0 select-none rounded-full bg-white shadow-sm ${
+        isEagle
+          ? 'p-[2px] object-contain ring-1 ring-slate-200/80 dark:ring-slate-700'
+          : 'object-cover'
+      } ${className}`}
     />
   );
 }

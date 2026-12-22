@@ -1,5 +1,6 @@
 import { TOTAL_ROUNDS, getTeamCounts } from '../../../shared/rules';
 import { LIDOM_TEAMS, RoomState } from '../../../shared/types';
+import { TEAM_LOGO_SRC } from '../components/TeamLogo';
 
 export function formatDraftForWhatsApp(
   state: RoomState,
@@ -106,9 +107,10 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
 }
 
 export async function generateDraftImageBlob(state: RoomState): Promise<Blob> {
-  const teamLogos = await Promise.all(
-    state.teams.map((slot) => loadImage(`/logos/${slot.teamId}.svg`)),
-  );
+  const [lidomLogo, ...teamLogos] = await Promise.all([
+    loadImage('/logos/LIDOM.jpg'),
+    ...state.teams.map((slot) => loadImage(TEAM_LOGO_SRC[slot.teamId])),
+  ]);
   const width = 1600;
   const height = 1140;
   const canvas = document.createElement('canvas');
@@ -136,6 +138,12 @@ export async function generateDraftImageBlob(state: RoomState): Promise<Blob> {
     100,
   );
 
+  if (lidomLogo && lidomLogo.naturalWidth > 0 && lidomLogo.naturalHeight > 0) {
+    const logoH = 68;
+    const logoW = Math.round((lidomLogo.naturalWidth / lidomLogo.naturalHeight) * logoH);
+    ctx.drawImage(lidomLogo, width - 48 - logoW, 34, logoW, logoH);
+  }
+
   // Grid geometry: 4 team columns x 6 round rows
   const leftMargin = 140;
   const rightMargin = 48;
@@ -160,7 +168,23 @@ export async function generateDraftImageBlob(state: RoomState): Promise<Blob> {
 
     const logoImg = teamLogos[colIdx];
     if (logoImg) {
-      ctx.drawImage(logoImg, x + 12, topHeaderY + 10, 44, 44);
+      if (slot.teamId === 'AC') {
+        const aspect =
+          logoImg.naturalWidth > 0 && logoImg.naturalHeight > 0
+            ? logoImg.naturalWidth / logoImg.naturalHeight
+            : 1;
+        const drawH = 44;
+        const drawW = Math.min(44, Math.round(drawH * aspect));
+        const drawX = x + 12 + Math.round((44 - drawW) / 2);
+        ctx.drawImage(logoImg, drawX, topHeaderY + 10, drawW, drawH);
+      } else {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x + 34, topHeaderY + 32, 22, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(logoImg, x + 12, topHeaderY + 10, 44, 44);
+        ctx.restore();
+      }
     } else {
       drawRoundedRect(ctx, x + 12, topHeaderY + 14, 6, 36, 3);
       ctx.fillStyle = team.color;

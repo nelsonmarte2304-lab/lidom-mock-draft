@@ -44,9 +44,11 @@ export function HomeView({
       <header className="w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur">
         <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-bold tracking-tight">
-              LD
-            </span>
+            <img
+              src="/logos/LIDOM.jpg"
+              alt="LIDOM"
+              className="h-9 w-auto rounded-lg object-contain bg-white px-1.5 py-0.5 border border-slate-200 dark:border-slate-700 shadow-sm"
+            />
             <div>
               <span className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                 Mock Draft LIDOM
