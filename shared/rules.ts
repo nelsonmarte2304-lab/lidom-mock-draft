@@ -181,3 +181,36 @@ export function normalizeSearchText(str: string): string {
     .toLowerCase()
     .trim();
 }
+
+const ORIGIN_ACRONYM_MAP: Record<string, TeamId> = {
+  te: 'TE',
+  gc: 'GC',
+  ac: 'AC',
+  eo: 'EO',
+  le: 'LE',
+  tl: 'TL',
+};
+
+const ORIGIN_WORD_KEYWORDS: Array<{ id: TeamId; words: string[] }> = [
+  { id: 'TE', words: ['toros'] },
+  { id: 'GC', words: ['gigantes'] },
+  { id: 'AC', words: ['aguilas'] },
+  { id: 'EO', words: ['estrellas'] },
+  { id: 'LE', words: ['escogido', 'leones'] },
+  { id: 'TL', words: ['licey', 'tigres'] },
+];
+
+export function resolveOriginTeamId(originName: string): TeamId | null {
+  const norm = normalizeSearchText(originName);
+  if (!norm) return null;
+
+  const exactAcronym = ORIGIN_ACRONYM_MAP[norm];
+  if (exactAcronym) return exactAcronym;
+
+  for (const entry of ORIGIN_WORD_KEYWORDS) {
+    if (entry.words.some((w) => norm.includes(w))) {
+      return entry.id;
+    }
+  }
+  return null;
+}

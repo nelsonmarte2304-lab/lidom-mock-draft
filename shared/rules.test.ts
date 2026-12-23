@@ -6,6 +6,7 @@ import {
   getTeamCounts,
   getUpcomingSlots,
   normalizeSearchText,
+  resolveOriginTeamId,
   validatePick,
 } from './rules';
 import { DraftPick, Player, TeamSlot } from './types';
@@ -112,5 +113,21 @@ describe('LIDOM Re-Entry Rules', () => {
   it('normalizes accented search text', () => {
     expect(normalizeSearchText('Ronny Simón')).toBe('ronny simon');
     expect(normalizeSearchText('Águilas Cibaeñas')).toBe('aguilas cibaenas');
+  });
+
+  it('resolves official team names and acronyms without substring collisions', () => {
+    expect(resolveOriginTeamId('Gigantes del Cibao')).toBe('GC');
+    expect(resolveOriginTeamId('Toros del Este')).toBe('TE');
+    expect(resolveOriginTeamId('Águilas Cibaeñas')).toBe('AC');
+    expect(resolveOriginTeamId('Estrellas Orientales')).toBe('EO');
+    expect(resolveOriginTeamId('Leones del Escogido')).toBe('LE');
+    expect(resolveOriginTeamId('Tigres del Licey')).toBe('TL');
+
+    expect(resolveOriginTeamId('GC')).toBe('GC');
+    expect(resolveOriginTeamId('te')).toBe('TE');
+    expect(resolveOriginTeamId('AC')).toBe('AC');
+    expect(resolveOriginTeamId('EO')).toBe('EO');
+    expect(resolveOriginTeamId('LE')).toBe('LE');
+    expect(resolveOriginTeamId('TL')).toBe('TL');
   });
 });
