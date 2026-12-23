@@ -17,16 +17,16 @@ export const TEAM_NEEDS_2026_27: Record<TeamId, TeamNeedProfile> = {
     tags: ['Abridor'],
   },
   LE: {
-    metrics: { SP: 4.28, RP: 3.59, C: 0.693, INF: 0.701, OF: 0.746 },
-    ranks: { SP: 1, RP: 1, C: 2, INF: 3, OF: 3 },
-    summaryLabel: 'INF · OF',
-    tags: ['INF', 'OF'],
-  },
-  TL: {
     metrics: { SP: 5.36, RP: 4.6, C: 0.588, INF: 0.77, OF: 0.692 },
     ranks: { SP: 4, RP: 4, C: 4, INF: 1, OF: 4 },
     summaryLabel: 'P (SP/RP) · OF · C',
     tags: ['SP', 'RP', 'OF', 'C'],
+  },
+  TL: {
+    metrics: { SP: 4.28, RP: 3.59, C: 0.693, INF: 0.701, OF: 0.746 },
+    ranks: { SP: 1, RP: 1, C: 2, INF: 3, OF: 3 },
+    summaryLabel: 'INF · OF',
+    tags: ['INF', 'OF'],
   },
   AC: {
     metrics: { SP: 4.48, RP: 4.28, C: 0.662, INF: 0.694, OF: 0.769 },

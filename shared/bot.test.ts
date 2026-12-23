@@ -145,32 +145,32 @@ describe('Bot & Auto-Pick Engine', () => {
       stats: { season: '2026-27', g: 32, avg: 0.305, ops: 0.86, hr: 4, sb: 5, war: 1.05 },
     };
 
-    // TL (#4 need in SP, #1 strength in INF) picks the Starter
-    const tlChosen = chooseAutoPickPlayer(
-      {
-        phase: 'DRAFTING',
-        teams: TEAMS,
-        currentPickIndex: 2, // TL
-        availablePlayers: [comparableInf, comparableStarter],
-        picks: [],
-      },
-      'TL',
-      [],
-    );
-    expect(tlChosen?.id).toBe('sp-solid');
-
-    // LE (#1 strength in SP, #3 need in INF) picks the Infielder
+    // LE (#4 need in SP, #1 strength in INF) picks the Starter
     const leChosen = chooseAutoPickPlayer(
       {
         phase: 'DRAFTING',
         teams: TEAMS,
         currentPickIndex: 1, // LE
-        availablePlayers: [comparableStarter, comparableInf],
+        availablePlayers: [comparableInf, comparableStarter],
         picks: [],
       },
       'LE',
       [],
     );
-    expect(leChosen?.id).toBe('inf-solid');
+    expect(leChosen?.id).toBe('sp-solid');
+
+    // TL (#1 strength in SP, #3 need in INF) picks the Infielder
+    const tlChosen = chooseAutoPickPlayer(
+      {
+        phase: 'DRAFTING',
+        teams: TEAMS,
+        currentPickIndex: 2, // TL
+        availablePlayers: [comparableStarter, comparableInf],
+        picks: [],
+      },
+      'TL',
+      [],
+    );
+    expect(tlChosen?.id).toBe('inf-solid');
   });
 });
