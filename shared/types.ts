@@ -97,6 +97,7 @@ export interface Player {
   equipo_origen: string;
   estatus: PlayerStatus;
   stats?: PlayerStats;
+  macoteoUrl?: string;
 }
 
 export type PlayerInput = Omit<Player, 'id'>;

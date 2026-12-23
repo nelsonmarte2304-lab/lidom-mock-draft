@@ -1,4 +1,4 @@
-import { TOTAL_ROUNDS, buildDraftSchedule, getCurrentSlot } from '../../../shared/rules';
+import { TOTAL_ROUNDS, buildDraftSchedule, getCurrentSlot, getPlayerMacoteoUrl } from '../../../shared/rules';
 import { LIDOM_TEAMS, RoomState } from '../../../shared/types';
 import { TeamLogo } from './TeamLogo';
 
@@ -113,9 +113,15 @@ export function DraftBoardPanel({ roomState }: DraftBoardPanelProps) {
                             </div>
                           ) : (
                             <div className="mt-1">
-                              <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-tight line-clamp-2">
+                              <a
+                                href={getPlayerMacoteoUrl(pick.player)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="Ver ficha en Macoteo"
+                                className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-tight line-clamp-2 hover:underline"
+                              >
                                 {pick.player.nombre}
-                              </div>
+                              </a>
                               <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                                 {pick.player.posicion} · {pick.player.equipo_origen}
                               </div>

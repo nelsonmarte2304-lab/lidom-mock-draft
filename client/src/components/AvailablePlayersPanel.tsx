@@ -6,11 +6,12 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
   Search,
   Star,
   X,
 } from 'lucide-react';
-import { getTeamCounts, normalizeSearchText } from '../../../shared/rules';
+import { getPlayerMacoteoUrl, getTeamCounts, normalizeSearchText } from '../../../shared/rules';
 import {
   DraftSlot,
   LIDOM_TEAMS,
@@ -265,9 +266,15 @@ export function AvailablePlayersPanel({
                       <span className="font-mono text-[10px] text-slate-400 w-4 shrink-0">
                         #{idx + 1}
                       </span>
-                      <span className="font-medium text-slate-800 dark:text-slate-200 truncate flex-1">
+                      <a
+                        href={getPlayerMacoteoUrl(qp)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Ver ficha en Macoteo"
+                        className="font-medium text-slate-800 dark:text-slate-200 hover:underline truncate flex-1"
+                      >
                         {qp.nombre} <span className="text-[10px] text-slate-400">({qp.posicion})</span>
-                      </span>
+                      </a>
                       <div className="flex items-center gap-0.5 shrink-0">
                         <button
                           type="button"
@@ -355,9 +362,16 @@ export function AvailablePlayersPanel({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
-                      {player.nombre}
-                    </span>
+                    <a
+                      href={getPlayerMacoteoUrl(player)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Ver ficha en Macoteo"
+                      className="group inline-flex items-center gap-1 font-semibold text-sm text-slate-900 dark:text-slate-100 hover:underline min-w-0"
+                    >
+                      <span className="truncate">{player.nombre}</span>
+                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 shrink-0" />
+                    </a>
                     <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300 shrink-0">
                       {player.posicion}
                     </span>
@@ -425,6 +439,15 @@ export function AvailablePlayersPanel({
                   {formatPlayerStatsLine(confirmPlayer)}
                 </p>
               )}
+              <a
+                href={getPlayerMacoteoUrl(confirmPlayer)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline mt-1.5"
+              >
+                Ver ficha en Macoteo
+                <ExternalLink className="w-3 h-3" />
+              </a>
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <TeamLogo teamId={currentSlot.teamId} size="md" />
                 <span>

@@ -3,6 +3,7 @@ import {
   TOTAL_PICKS,
   buildDraftSchedule,
   getCurrentSlot,
+  getPlayerMacoteoUrl,
   getTeamCounts,
   getUpcomingSlots,
   normalizeSearchText,
@@ -129,5 +130,17 @@ describe('LIDOM Re-Entry Rules', () => {
     expect(resolveOriginTeamId('EO')).toBe('EO');
     expect(resolveOriginTeamId('LE')).toBe('LE');
     expect(resolveOriginTeamId('TL')).toBe('TL');
+  });
+
+  it('returns direct Macoteo URL or falls back to search URL', () => {
+    expect(
+      getPlayerMacoteoUrl({
+        nombre: 'Ronny Simón',
+        macoteoUrl: 'https://www.macoteo.com/jugadores/ronny-simon-682927',
+      }),
+    ).toBe('https://www.macoteo.com/jugadores/ronny-simon-682927');
+    expect(getPlayerMacoteoUrl({ nombre: 'Juan Pérez' })).toBe(
+      'https://www.macoteo.com/buscar?q=Juan%20P%C3%A9rez',
+    );
   });
 });

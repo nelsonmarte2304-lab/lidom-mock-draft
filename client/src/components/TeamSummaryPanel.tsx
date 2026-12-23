@@ -1,5 +1,5 @@
 import { Bot } from 'lucide-react';
-import { MAX_IMPORTS_PER_TEAM, MIN_NATIVES_PER_TEAM, TOTAL_ROUNDS, getTeamCounts } from '../../../shared/rules';
+import { MAX_IMPORTS_PER_TEAM, MIN_NATIVES_PER_TEAM, TOTAL_ROUNDS, getPlayerMacoteoUrl, getTeamCounts } from '../../../shared/rules';
 import { LIDOM_TEAMS, RoomState } from '../../../shared/types';
 import { TeamLogo } from './TeamLogo';
 
@@ -88,9 +88,15 @@ export function TeamSummaryPanel({ roomState }: TeamSummaryPanelProps) {
                           <span className="text-slate-400 italic flex-1">Turno pasado</span>
                         ) : (
                           <>
-                            <span className="font-medium text-slate-800 dark:text-slate-200 truncate flex-1">
+                            <a
+                              href={getPlayerMacoteoUrl(pick.player)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Ver ficha en Macoteo"
+                              className="font-medium text-slate-800 dark:text-slate-200 hover:underline truncate flex-1"
+                            >
                               {pick.player.nombre}
-                            </span>
+                            </a>
                             <span className="font-mono text-[10px] text-slate-500 ml-2 shrink-0">
                               {pick.player.posicion} ·{' '}
                               {pick.player.estatus === 'Importado' ? 'IMP' : 'NAT'}

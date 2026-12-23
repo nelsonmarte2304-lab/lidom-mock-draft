@@ -1,4 +1,5 @@
-import { Bot, Clock, X } from 'lucide-react';
+import { Bot, Clock, ExternalLink, X } from 'lucide-react';
+import { getPlayerMacoteoUrl } from '../../../shared/rules';
 import { DraftPick, LIDOM_TEAMS } from '../../../shared/types';
 import { formatPlayerStatsLine } from '../utils/exportDraft';
 import { TeamLogo, resolveOriginTeamId } from './TeamLogo';
@@ -44,9 +45,16 @@ export function PickAnnouncementOverlay({
               )}
             </div>
 
-            <div className="text-lg font-extrabold text-slate-900 dark:text-slate-50 truncate mt-0.5">
-              {pick.player.nombre}
-            </div>
+            <a
+              href={getPlayerMacoteoUrl(pick.player)}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Ver ficha en Macoteo"
+              className="group inline-flex items-center gap-1.5 text-lg font-extrabold text-slate-900 dark:text-slate-50 hover:underline max-w-full mt-0.5"
+            >
+              <span className="truncate">{pick.player.nombre}</span>
+              <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 shrink-0" />
+            </a>
 
             <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 flex-wrap mt-0.5">
               <span className="font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">

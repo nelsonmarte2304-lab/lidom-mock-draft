@@ -214,3 +214,10 @@ export function resolveOriginTeamId(originName: string): TeamId | null {
   }
   return null;
 }
+
+export function getPlayerMacoteoUrl(
+  player: Pick<Player, 'nombre' | 'macoteoUrl'>,
+): string {
+  if (player.macoteoUrl) return player.macoteoUrl;
+  return `https://www.macoteo.com/buscar?q=${encodeURIComponent(player.nombre)}`;
+}

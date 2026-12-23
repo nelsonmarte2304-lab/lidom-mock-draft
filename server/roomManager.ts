@@ -1083,6 +1083,7 @@ export class RoomManager {
       nombre: updated.nombre.trim() || prev.nombre,
       equipo_origen: updated.equipo_origen.trim() || 'Por definir',
       stats: updated.stats ?? prev.stats,
+      macoteoUrl: updated.macoteoUrl ?? prev.macoteoUrl,
     };
 
     this.schedulePersist();
