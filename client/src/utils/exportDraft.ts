@@ -1,3 +1,4 @@
+import { gradeDraft } from '../../../shared/grading';
 import { TOTAL_ROUNDS, getTeamCounts } from '../../../shared/rules';
 import { LIDOM_TEAMS, Player, RoomState, TeamId } from '../../../shared/types';
 import { TEAM_LOGO_SRC } from '../components/TeamLogo';
@@ -94,6 +95,16 @@ export function formatDraftForWhatsApp(
     const counts = getTeamCounts(state.picks, slot.teamId);
     lines.push(
       `• ${LIDOM_TEAMS[slot.teamId].id}: ${counts.natives} NAT / ${counts.imports} IMP`,
+    );
+  }
+
+  const rankings = gradeDraft(state);
+  lines.push('');
+  lines.push('🏆 *Ranking del Draft:*');
+  for (const r of rankings) {
+    const sign = r.totalWar >= 0 ? '+' : '';
+    lines.push(
+      `${r.rank}° ${LIDOM_TEAMS[r.teamId].id} — *${r.grade}* (${r.score}/100 · ${sign}${r.totalWar.toFixed(1)} WAR): ${r.verdict}`,
     );
   }
 

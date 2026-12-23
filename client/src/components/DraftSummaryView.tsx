@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
+  Award,
   Check,
   Copy,
   Download,
@@ -12,6 +13,7 @@ import {
   Trophy,
   Undo2,
 } from 'lucide-react';
+import { gradeDraft } from '../../../shared/grading';
 import { LIDOM_TEAMS, RoomState, TeamId } from '../../../shared/types';
 import { useTheme } from '../context/ThemeContext';
 import {
@@ -22,6 +24,7 @@ import {
   shareDraftStory,
 } from '../utils/exportDraft';
 import { DraftBoardPanel } from './DraftBoardPanel';
+import { TeamLogo } from './TeamLogo';
 import { TeamSummaryPanel } from './TeamSummaryPanel';
 
 interface DraftSummaryViewProps {
@@ -48,6 +51,7 @@ export function DraftSummaryView({
   const [busyImg, setBusyImg] = useState(false);
 
   const whatsappText = formatDraftForWhatsApp(roomState, textFormat);
+  const rankings = useMemo(() => gradeDraft(roomState), [roomState]);
 
   const handleCopyText = async () => {
     try {
@@ -280,6 +284,100 @@ export function DraftSummaryView({
                 Compartir Historia
               </button>
             </div>
+          </div>
+        </section>
+
+        {/* Ranking & Grades Section */}
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Award className="w-5 h-5 text-amber-500" />
+              <div>
+                <h2 className="font-bold text-base text-slate-900 dark:text-slate-50">
+                  Ranking del Mock Draft (1° al 4° Lugar)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Calculado según producción real 2026-27 (50%), balance de roster (25%) y valor por ronda (25%).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {rankings.map((entry) => {
+              const team = LIDOM_TEAMS[entry.teamId];
+              const slot = roomState.teams.find((t) => t.teamId === entry.teamId);
+              const owner = roomState.participants.find(
+                (p) => p.clientId === slot?.ownerClientId,
+              );
+              const isFirst = entry.rank === 1;
+              const gradePositive = entry.grade.startsWith('A');
+              const gradeMid = entry.grade.startsWith('B');
+
+              return (
+                <div
+                  key={entry.teamId}
+                  className={`p-4 rounded-xl border flex flex-col justify-between gap-3 ${
+                    isFirst
+                      ? 'border-amber-300 dark:border-amber-700 bg-amber-50/40 dark:bg-amber-950/20'
+                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <TeamLogo teamId={entry.teamId} size="md" />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`text-xs font-extrabold px-1.5 py-0.5 rounded ${
+                              isFirst
+                                ? 'bg-amber-200 text-amber-900 dark:bg-amber-900 dark:text-amber-100'
+                                : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                            }`}
+                          >
+                            {entry.rank}°
+                          </span>
+                          <span className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
+                            {team.shortName}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          {slot?.isBot ? 'Bot CPU' : owner?.name ?? 'Comisionado'}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="text-right shrink-0">
+                      <span
+                        className={`inline-block font-mono text-base font-extrabold px-2 py-0.5 rounded-lg ${
+                          gradePositive
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                            : gradeMid
+                              ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                        }`}
+                      >
+                        {entry.grade}
+                      </span>
+                      <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        {entry.score}/100
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {entry.verdict}
+                  </p>
+
+                  <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                    <span>WAR: {entry.totalWar >= 0 ? '+' : ''}{entry.totalWar.toFixed(1)}</span>
+                    <span>Prod {entry.productionScore}</span>
+                    <span>Bal {entry.balanceScore}</span>
+                    <span>Val {entry.valueScore}</span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
