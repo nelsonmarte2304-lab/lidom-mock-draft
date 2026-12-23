@@ -18,6 +18,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { LIDOM_ROUND_ORDER } from '../../../shared/rules';
+import { getTeamNeedSummary } from '../../../shared/teamNeeds';
 import { ALL_TEAM_IDS, LIDOM_TEAMS, Player, PlayerInput, RoomState, TeamId } from '../../../shared/types';
 import { useTheme } from '../context/ThemeContext';
 import { downloadRoomBackupJson } from '../utils/exportDraft';
@@ -246,6 +247,9 @@ export function LobbyView({
                             <span className="font-mono text-xs text-slate-500">
                               ({team.id})
                             </span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                            Necesita: {getTeamNeedSummary(slot.teamId).label}
                           </div>
                         </div>
                       )}

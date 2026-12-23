@@ -1,5 +1,6 @@
 import { Bot } from 'lucide-react';
 import { MAX_IMPORTS_PER_TEAM, MIN_NATIVES_PER_TEAM, TOTAL_ROUNDS, getPlayerMacoteoUrl, getTeamCounts } from '../../../shared/rules';
+import { getTeamNeedSummary } from '../../../shared/teamNeeds';
 import { LIDOM_TEAMS, RoomState } from '../../../shared/types';
 import { TeamLogo } from './TeamLogo';
 
@@ -54,7 +55,7 @@ export function TeamSummaryPanel({ roomState }: TeamSummaryPanelProps) {
               </div>
 
               {/* NAT / IMP Counter */}
-              <div className="flex items-center gap-2 text-[11px] font-medium">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
                 <span className="px-2 py-0.5 rounded-md bg-emerald-100/80 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                   Nativos: {counts.natives}/{MIN_NATIVES_PER_TEAM}+
                 </span>
@@ -67,6 +68,10 @@ export function TeamSummaryPanel({ roomState }: TeamSummaryPanelProps) {
                 >
                   Importados: {counts.imports}/{MAX_IMPORTS_PER_TEAM}
                 </span>
+              </div>
+
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                Necesita: <span className="font-medium text-slate-700 dark:text-slate-300">{getTeamNeedSummary(slot.teamId).label}</span>
               </div>
 
               {/* 6 Picks */}

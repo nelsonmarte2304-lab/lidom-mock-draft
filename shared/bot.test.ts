@@ -96,4 +96,81 @@ describe('Bot & Auto-Pick Engine', () => {
     const chosen = chooseAutoPickPlayer(state, 'EO', []);
     expect(chosen?.id).toBe('p-ace');
   });
+
+  it('never skips elite BPA talent like Ronny Simón for positional need', () => {
+    const ronnySimon: Player = {
+      id: 'te-33',
+      nombre: 'Ronny Simón',
+      posicion: 'OF',
+      equipo_origen: 'Toros del Este',
+      estatus: 'Nativo',
+      stats: { season: '2026-27', avg: 0.358, ops: 1.036, hr: 4, sb: 22, war: 3.41 },
+    };
+    const avgInf: Player = {
+      id: 'inf-avg',
+      nombre: 'Infielder Promedio',
+      posicion: 'INF',
+      equipo_origen: 'Gigantes del Cibao',
+      estatus: 'Nativo',
+      stats: { season: '2026-27', avg: 0.255, ops: 0.72, hr: 1, sb: 2, war: 0.4 },
+    };
+
+    const state = {
+      phase: 'DRAFTING' as const,
+      teams: TEAMS,
+      currentPickIndex: 3, // AC on the clock (AC is #1 in OF, #4 need in INF)
+      availablePlayers: [avgInf, ronnySimon],
+      picks: [],
+    };
+
+    const chosen = chooseAutoPickPlayer(state, 'AC', []);
+    expect(chosen?.id).toBe('te-33');
+  });
+
+  it('uses PlayBall RD team needs as a decisive tie-breaker between comparable players', () => {
+    const comparableStarter: Player = {
+      id: 'sp-solid',
+      nombre: 'Abridor Sólido',
+      posicion: 'P',
+      equipo_origen: 'Toros del Este',
+      estatus: 'Nativo',
+      stats: { season: '2026-27', g: 8, ip: 32, era: 3.1, so: 28, sv: 0, war: 0.9 },
+    };
+    const comparableInf: Player = {
+      id: 'inf-solid',
+      nombre: 'Infielder Sólido',
+      posicion: 'INF',
+      equipo_origen: 'Gigantes del Cibao',
+      estatus: 'Nativo',
+      stats: { season: '2026-27', g: 32, avg: 0.305, ops: 0.86, hr: 4, sb: 5, war: 1.05 },
+    };
+
+    // TL (#4 need in SP, #1 strength in INF) picks the Starter
+    const tlChosen = chooseAutoPickPlayer(
+      {
+        phase: 'DRAFTING',
+        teams: TEAMS,
+        currentPickIndex: 2, // TL
+        availablePlayers: [comparableInf, comparableStarter],
+        picks: [],
+      },
+      'TL',
+      [],
+    );
+    expect(tlChosen?.id).toBe('sp-solid');
+
+    // LE (#1 strength in SP, #3 need in INF) picks the Infielder
+    const leChosen = chooseAutoPickPlayer(
+      {
+        phase: 'DRAFTING',
+        teams: TEAMS,
+        currentPickIndex: 1, // LE
+        availablePlayers: [comparableStarter, comparableInf],
+        picks: [],
+      },
+      'LE',
+      [],
+    );
+    expect(leChosen?.id).toBe('inf-solid');
+  });
 });

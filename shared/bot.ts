@@ -1,4 +1,5 @@
 import { validatePick } from './rules';
+import { getTeamNeedBonus } from './teamNeeds';
 import { DraftPick, Player, PlayerPosition, RoomState, TeamId } from './types';
 
 function countPositions(teamPicks: DraftPick[]): Record<PlayerPosition, number> {
@@ -11,7 +12,11 @@ function countPositions(teamPicks: DraftPick[]): Record<PlayerPosition, number> 
   return counts;
 }
 
-export function scorePlayerForTeam(player: Player, teamPicks: DraftPick[]): number {
+export function scorePlayerForTeam(
+  player: Player,
+  teamPicks: DraftPick[],
+  teamId?: TeamId,
+): number {
   const st = player.stats;
   let baseScore = 45;
 
@@ -53,7 +58,9 @@ export function scorePlayerForTeam(player: Player, teamPicks: DraftPick[]): numb
     else if (posCounts.OF >= 3) posAdjustment = -15;
   }
 
-  return Number((baseScore + posAdjustment).toFixed(2));
+  const needBonus = teamId ? getTeamNeedBonus(teamId, player, teamPicks) : 0;
+
+  return Number((baseScore + posAdjustment + needBonus).toFixed(2));
 }
 
 export function chooseAutoPickPlayer(
@@ -74,11 +81,11 @@ export function chooseAutoPickPlayer(
 
   const teamPicks = state.picks.filter((pk) => pk.teamId === teamId);
   let best = eligible[0];
-  let bestScore = scorePlayerForTeam(best, teamPicks);
+  let bestScore = scorePlayerForTeam(best, teamPicks, teamId);
 
   for (let i = 1; i < eligible.length; i++) {
     const candidate = eligible[i];
-    const score = scorePlayerForTeam(candidate, teamPicks);
+    const score = scorePlayerForTeam(candidate, teamPicks, teamId);
     if (score > bestScore) {
       best = candidate;
       bestScore = score;
