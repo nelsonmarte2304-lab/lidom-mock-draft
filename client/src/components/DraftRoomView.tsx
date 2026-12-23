@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { LayoutGrid, List, Users } from 'lucide-react';
-import { DraftSlot, Player, PlayerInput, RoomState } from '../../../shared/types';
+import { DraftSlot, Player, PlayerInput, RoomState, TeamId } from '../../../shared/types';
 import { AvailablePlayersPanel } from './AvailablePlayersPanel';
 import { DraftBoardPanel } from './DraftBoardPanel';
 import { PlayerPoolModal } from './PlayerPoolModal';
@@ -9,12 +9,19 @@ import { TopDraftBar } from './TopDraftBar';
 
 interface DraftRoomViewProps {
   roomState: RoomState;
+  clientId: string;
   currentSlot: DraftSlot | null;
   remainingSec: number;
   canPickNow: boolean;
   isHost: boolean;
   muted: boolean;
+  announcementsEnabled: boolean;
+  queue: string[];
+  onToggleQueue: (playerId: string) => void;
+  onMoveQueue: (playerId: string, delta: -1 | 1) => void;
   onToggleMute: () => void;
+  onToggleAnnouncements: () => void;
+  onToggleTvMode: () => void;
   onNotify: (msg: string) => void;
   actions: {
     makePick: (playerId: string) => Promise<unknown>;
@@ -23,6 +30,9 @@ interface DraftRoomViewProps {
     pauseTimer: () => Promise<unknown>;
     resumeTimer: () => Promise<unknown>;
     resetTimer: () => Promise<unknown>;
+    setAutoPick: (enabled: boolean) => Promise<unknown>;
+    setTeamBot: (teamId: TeamId, isBot: boolean) => Promise<unknown>;
+    transferHost: (targetClientId: string) => Promise<unknown>;
     addPlayer: (p: PlayerInput) => Promise<unknown>;
     updatePlayer: (p: Player) => Promise<unknown>;
     deletePlayer: (id: string) => Promise<unknown>;
@@ -32,12 +42,19 @@ interface DraftRoomViewProps {
 
 export function DraftRoomView({
   roomState,
+  clientId,
   currentSlot,
   remainingSec,
   canPickNow,
   isHost,
   muted,
+  announcementsEnabled,
+  queue,
+  onToggleQueue,
+  onMoveQueue,
   onToggleMute,
+  onToggleAnnouncements,
+  onToggleTvMode,
   onNotify,
   actions,
 }: DraftRoomViewProps) {
@@ -57,14 +74,19 @@ export function DraftRoomView({
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
       <TopDraftBar
         roomState={roomState}
+        clientId={clientId}
         currentSlot={currentSlot}
         remainingSec={remainingSec}
         canPickNow={canPickNow}
         isHost={isHost}
         muted={muted}
+        announcementsEnabled={announcementsEnabled}
         onToggleMute={onToggleMute}
+        onToggleAnnouncements={onToggleAnnouncements}
+        onToggleTvMode={onToggleTvMode}
         onCopyInvite={copyInvite}
         onOpenPool={() => setPoolOpen(true)}
+        onNotify={onNotify}
         actions={actions}
       />
 
@@ -120,6 +142,9 @@ export function DraftRoomView({
               roomState={roomState}
               currentSlot={currentSlot}
               canPickNow={canPickNow}
+              queue={queue}
+              onToggleQueue={onToggleQueue}
+              onMoveQueue={onMoveQueue}
               onSelectPlayer={actions.makePick}
             />
           </div>

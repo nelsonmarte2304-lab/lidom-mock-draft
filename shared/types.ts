@@ -73,12 +73,30 @@ export const DEFAULT_2026_2027_TEAMS: TeamId[] = ['EO', 'LE', 'TL', 'AC'];
 export type PlayerPosition = 'P' | 'C' | 'INF' | 'OF';
 export type PlayerStatus = 'Nativo' | 'Importado';
 
+export interface PlayerStats {
+  season?: string;
+  g?: number;
+  avg?: number;
+  obp?: number;
+  slg?: number;
+  ops?: number;
+  hr?: number;
+  sb?: number;
+  ip?: number;
+  era?: number;
+  so?: number;
+  bb?: number;
+  sv?: number;
+  war?: number;
+}
+
 export interface Player {
   id: string;
   nombre: string;
   posicion: PlayerPosition;
   equipo_origen: string;
   estatus: PlayerStatus;
+  stats?: PlayerStats;
 }
 
 export type PlayerInput = Omit<Player, 'id'>;
@@ -87,6 +105,7 @@ export interface TeamSlot {
   seed: 1 | 2 | 3 | 4;
   teamId: TeamId;
   ownerClientId: string | null;
+  isBot: boolean;
 }
 
 export interface Participant {
@@ -115,6 +134,8 @@ export interface DraftPick {
   pickedByClientId: string;
   pickedByName: string;
   forcedByHost: boolean;
+  autoPicked?: boolean;
+  botPicked?: boolean;
   timestamp: number;
 }
 
@@ -139,6 +160,7 @@ export interface RoomState {
   picks: DraftPick[];
   currentPickIndex: number;
   timer: TimerState;
+  autoPickOnExpire: boolean;
   serverTime: number;
   createdAt: number;
 }
@@ -147,6 +169,7 @@ export interface RoomEventNotice {
   id: string;
   type: 'pick' | 'pass' | 'undo' | 'timer' | 'system';
   message: string;
+  pick?: DraftPick;
   timestamp: number;
 }
 
@@ -179,8 +202,28 @@ export interface ClientToServerEvents {
     payload: { code: string; clientId: string; teamId: TeamId; targetClientId: string | null },
     cb: (res: AckResponse) => void,
   ) => void;
+  'room:set_bot': (
+    payload: { code: string; clientId: string; teamId: TeamId; isBot: boolean },
+    cb: (res: AckResponse) => void,
+  ) => void;
   'room:set_timer': (
     payload: { code: string; clientId: string; durationSec: number | null },
+    cb: (res: AckResponse) => void,
+  ) => void;
+  'room:set_auto_pick': (
+    payload: { code: string; clientId: string; enabled: boolean },
+    cb: (res: AckResponse) => void,
+  ) => void;
+  'room:set_queue': (
+    payload: { code: string; clientId: string; playerIds: string[] },
+    cb: (res: AckResponse<string[]>) => void,
+  ) => void;
+  'room:transfer_host': (
+    payload: { code: string; clientId: string; targetClientId: string },
+    cb: (res: AckResponse) => void,
+  ) => void;
+  'room:restore_room': (
+    payload: { clientId: string; name: string; backup: RoomState },
     cb: (res: AckResponse) => void,
   ) => void;
   'room:start_draft': (
@@ -236,4 +279,5 @@ export interface ClientToServerEvents {
 export interface ServerToClientEvents {
   'room:state': (state: RoomState) => void;
   'room:event': (notice: RoomEventNotice) => void;
+  'room:queue': (playerIds: string[]) => void;
 }

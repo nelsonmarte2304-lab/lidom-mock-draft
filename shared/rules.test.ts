@@ -12,10 +12,10 @@ import {
 import { DraftPick, Player, TeamSlot } from './types';
 
 const SAMPLE_TEAMS: TeamSlot[] = [
-  { seed: 1, teamId: 'EO', ownerClientId: 'h' },
-  { seed: 2, teamId: 'LE', ownerClientId: 'p2' },
-  { seed: 3, teamId: 'TL', ownerClientId: 'p3' },
-  { seed: 4, teamId: 'AC', ownerClientId: 'p4' },
+  { seed: 1, teamId: 'EO', ownerClientId: 'h', isBot: false },
+  { seed: 2, teamId: 'LE', ownerClientId: 'p2', isBot: false },
+  { seed: 3, teamId: 'TL', ownerClientId: 'p3', isBot: false },
+  { seed: 4, teamId: 'AC', ownerClientId: 'p4', isBot: false },
 ];
 
 describe('LIDOM Re-Entry Rules', () => {

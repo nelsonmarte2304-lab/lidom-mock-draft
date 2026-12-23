@@ -92,6 +92,46 @@ describe('RoomManager unit lifecycle', () => {
     expect(finalSnap.phase).toBe('COMPLETED');
     expect(finalSnap.picks).toHaveLength(24);
   });
+
+  it('supports auto-pick with private queue on timer expiry, host transfer, and backup restore', () => {
+    let now = 2_000_000;
+    const rm = new RoomManager({ initialPool: makeTestPool(32), now: () => now });
+
+    const created = rm.createRoom('host-1', 'Carlos');
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+    const code = created.data.code;
+
+    rm.joinRoom(code, 'user-2', 'Pedro');
+    rm.setAutoPickOnExpire(code, 'host-1', true);
+    rm.setClientQueue(code, 'host-1', ['tp-15']);
+    rm.startDraft(code, 'host-1');
+
+    // Expire clock -> auto-pick should select tp-15 from host-1's queue
+    now += 95_000;
+    const expired = rm.tickTimers();
+    expect(expired).toHaveLength(1);
+    expect(expired[0].autoPick?.player?.id).toBe('tp-15');
+    expect(expired[0].autoPick?.autoPicked).toBe(true);
+
+    // Transfer Host to user-2
+    const transferred = rm.transferHost(code, 'host-1', 'user-2');
+    expect(transferred.ok).toBe(true);
+    if (transferred.ok) {
+      expect(transferred.data.hostClientId).toBe('user-2');
+    }
+
+    // Restore from backup into a fresh RoomManager
+    const backup = rm.getRoomSnapshot(code)!;
+    const rm2 = new RoomManager({ initialPool: makeTestPool(32), now: () => now });
+    const restored = rm2.restoreRoom('new-host', 'NuevoHost', backup);
+    expect(restored.ok).toBe(true);
+    if (restored.ok) {
+      expect(restored.data.picks).toHaveLength(1);
+      expect(restored.data.timer.status).toBe('PAUSED');
+      expect(restored.data.hostClientId).toBe('new-host');
+    }
+  });
 });
 
 describe('Socket.io Real-Time Multiplayer Integration', () => {
@@ -106,6 +146,55 @@ describe('Socket.io Real-Time Multiplayer Integration', () => {
       srv.httpServer.close();
     }
     servers.length = 0;
+  });
+
+  it('auto-drafts for CPU bot teams in real time', async () => {
+    const appSrv = createAppServer({ initialPool: makeTestPool(30), botDelayMs: 25 });
+    servers.push(appSrv);
+
+    await new Promise<void>((resolve) => {
+      appSrv.httpServer.listen(0, '127.0.0.1', () => resolve());
+    });
+    const addr = appSrv.httpServer.address() as AddressInfo;
+    const url = `http://127.0.0.1:${addr.port}`;
+
+    const hostSocket: Socket<ServerToClientEvents, ClientToServerEvents> = ioClient(url);
+    sockets.push(hostSocket);
+    await new Promise<void>((r) => hostSocket.on('connect', () => r()));
+
+    const emitPromise = <T = RoomState>(
+      sock: Socket<ServerToClientEvents, ClientToServerEvents>,
+      ev: keyof ClientToServerEvents,
+      payload: unknown,
+    ) =>
+      new Promise<AckResponse<T>>((resolve) => {
+        (sock.emit as (e: string, p: unknown, cb: (res: AckResponse<T>) => void) => void)(
+          ev,
+          payload,
+          resolve,
+        );
+      });
+
+    const created = await emitPromise(hostSocket, 'room:create', { clientId: 'c-host', name: 'Host' });
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+    const code = created.data.code;
+
+    // Set LE (seed 2) as Bot CPU
+    await emitPromise(hostSocket, 'room:set_bot', { code, clientId: 'c-host', teamId: 'LE', isBot: true });
+    await emitPromise(hostSocket, 'room:start_draft', { code, clientId: 'c-host' });
+
+    const botPicked = new Promise<RoomState>((resolve) => {
+      hostSocket.on('room:state', (st) => {
+        if (st.picks.length >= 2) resolve(st);
+      });
+    });
+
+    // Host picks #1 (EO), then Bot LE should automatically pick #2!
+    await emitPromise(hostSocket, 'room:make_pick', { code, clientId: 'c-host', playerId: 'tp-9' });
+    const afterBot = await botPicked;
+    expect(afterBot.picks[1].teamId).toBe('LE');
+    expect(afterBot.picks[1].botPicked).toBe(true);
   });
 
   it('syncs picks, enforces 3-import limit, and broadcasts updates in real time', async () => {

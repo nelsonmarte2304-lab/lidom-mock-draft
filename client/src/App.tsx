@@ -3,6 +3,8 @@ import { DraftRoomView } from './components/DraftRoomView';
 import { DraftSummaryView } from './components/DraftSummaryView';
 import { HomeView } from './components/HomeView';
 import { LobbyView } from './components/LobbyView';
+import { PickAnnouncementOverlay } from './components/PickAnnouncementOverlay';
+import { TvBoardView } from './components/TvBoardView';
 import { useDraftRoom } from './hooks/useDraftRoom';
 
 function extractCodeFromPath(): string {
@@ -18,19 +20,44 @@ export default function App() {
     roomState,
     remainingSec,
     toasts,
+    queue,
+    toggleQueue,
+    moveQueue,
     muted,
     toggleMute,
+    announcementsEnabled,
+    toggleAnnouncements,
+    activeAnnouncement,
+    dismissAnnouncement,
+    tvMode,
+    toggleTvMode,
     isHost,
     currentSlot,
     canPickNow,
     createRoom,
     joinRoom,
+    restoreRoom,
     leaveRoom,
     pushToast,
     actions,
   } = useDraftRoom();
 
   const notify = (msg: string) => pushToast('system', msg);
+
+  const copyTvLink = async () => {
+    if (!roomState) return;
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/sala/${roomState.code}?tv=1`);
+      notify('Enlace Modo TV copiado');
+    } catch {
+      notify('No se pudo copiar el enlace TV');
+    }
+  };
+
+  const inTvView =
+    tvMode &&
+    roomState &&
+    (roomState.phase === 'DRAFTING' || roomState.phase === 'COMPLETED');
 
   return (
     <>
@@ -40,6 +67,8 @@ export default function App() {
           connected={connected}
           onCreateRoom={createRoom}
           onJoinRoom={joinRoom}
+          onRestoreRoom={restoreRoom}
+          onNotify={notify}
         />
       )}
 
@@ -54,27 +83,53 @@ export default function App() {
         />
       )}
 
-      {roomState && roomState.phase === 'DRAFTING' && (
+      {inTvView && roomState && (
+        <TvBoardView
+          roomState={roomState}
+          currentSlot={currentSlot}
+          remainingSec={remainingSec}
+          onExitTvMode={toggleTvMode}
+          onCopyTvLink={copyTvLink}
+        />
+      )}
+
+      {!inTvView && roomState && roomState.phase === 'DRAFTING' && (
         <DraftRoomView
           roomState={roomState}
+          clientId={clientId}
           currentSlot={currentSlot}
           remainingSec={remainingSec}
           canPickNow={canPickNow}
           isHost={isHost}
           muted={muted}
+          announcementsEnabled={announcementsEnabled}
+          queue={queue}
+          onToggleQueue={toggleQueue}
+          onMoveQueue={moveQueue}
           onToggleMute={toggleMute}
+          onToggleAnnouncements={toggleAnnouncements}
+          onToggleTvMode={toggleTvMode}
           onNotify={notify}
           actions={actions}
         />
       )}
 
-      {roomState && roomState.phase === 'COMPLETED' && (
+      {!inTvView && roomState && roomState.phase === 'COMPLETED' && (
         <DraftSummaryView
           roomState={roomState}
           isHost={isHost}
           onNotify={notify}
+          onToggleTvMode={toggleTvMode}
           onUndoLastPick={actions.undoPick}
           onResetDraft={actions.resetDraft}
+        />
+      )}
+
+      {/* Live Pick Broadcast Overlay */}
+      {roomState?.phase === 'DRAFTING' && (
+        <PickAnnouncementOverlay
+          pick={activeAnnouncement}
+          onDismiss={dismissAnnouncement}
         />
       )}
 

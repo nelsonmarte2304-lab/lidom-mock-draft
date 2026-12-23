@@ -1,76 +1,1249 @@
 [
-  { "id": "te-01", "nombre": "Domingo Acevedo", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-02", "nombre": "Rodrigo Benoit", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-03", "nombre": "Roansy Contreras", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-04", "nombre": "Ronaldo Alesandro", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-05", "nombre": "Deyni Olivero", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-06", "nombre": "Ángel Felipe", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-07", "nombre": "Juan Carela", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-08", "nombre": "Yaramil Hiraldo", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-09", "nombre": "Emailin Montilla", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-10", "nombre": "Luis Manuel Rodríguez", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-11", "nombre": "Phillips Valdez", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-12", "nombre": "Misael Tamarez", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-13", "nombre": "Cam Robinson", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-14", "nombre": "Héctor Yan", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-15", "nombre": "Juan Zapata", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-16", "nombre": "Antonio Jiménez", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-17", "nombre": "José Adames", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-18", "nombre": "Gerson Moreno", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-19", "nombre": "Reymin Guduan", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-20", "nombre": "Onil Pérez", "posicion": "C", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-21", "nombre": "Julio E. Rodríguez", "posicion": "C", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-22", "nombre": "Pedro Severino", "posicion": "C", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-23", "nombre": "Wilmer Difo", "posicion": "INF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-24", "nombre": "Rafael Lantigua", "posicion": "INF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-25", "nombre": "Francisco Urbaez", "posicion": "INF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-26", "nombre": "Rainer Núñez", "posicion": "INF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-27", "nombre": "Eguy Rosario", "posicion": "INF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-28", "nombre": "Enmanuel Valdez", "posicion": "INF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-29", "nombre": "Ismael Alcántara", "posicion": "OF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-30", "nombre": "Gilberto Celestino", "posicion": "OF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-31", "nombre": "Félix Reyes", "posicion": "OF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-32", "nombre": "Mike Rosario", "posicion": "OF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-33", "nombre": "Ronny Simón", "posicion": "OF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-34", "nombre": "Zoilo Almonte", "posicion": "OF", "equipo_origen": "Toros del Este", "estatus": "Nativo" },
-  { "id": "te-35", "nombre": "Sal Romano", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Importado" },
-  { "id": "te-36", "nombre": "Juan Hillman", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Importado" },
-  { "id": "te-37", "nombre": "Ernesto Martínez", "posicion": "INF", "equipo_origen": "Toros del Este", "estatus": "Importado" },
-  { "id": "te-38", "nombre": "Chris Vallimont", "posicion": "P", "equipo_origen": "Toros del Este", "estatus": "Importado" },
-  { "id": "gc-01", "nombre": "Aristides Aquino", "posicion": "OF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-02", "nombre": "Ricardo Céspedes", "posicion": "OF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-03", "nombre": "Deyvison De Los Santos", "posicion": "INF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-04", "nombre": "Yordany De Los Santos", "posicion": "INF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-05", "nombre": "Geraldi Díaz", "posicion": "C", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-06", "nombre": "Carlos Franco", "posicion": "INF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-07", "nombre": "Kelvin Gutiérrez", "posicion": "INF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-08", "nombre": "Gilberto Jiménez", "posicion": "OF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-09", "nombre": "Hendry Méndez", "posicion": "OF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-10", "nombre": "Melvin Mercedes", "posicion": "INF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-11", "nombre": "Carlos Peguero", "posicion": "OF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-12", "nombre": "Pablo Reyes", "posicion": "INF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-13", "nombre": "Noelvi Marte", "posicion": "INF", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-14", "nombre": "Jair Camargo", "posicion": "C", "equipo_origen": "Gigantes del Cibao", "estatus": "Importado" },
-  { "id": "gc-15", "nombre": "Noah Mendlinger", "posicion": "INF", "equipo_origen": "Gigantes del Cibao", "estatus": "Importado" },
-  { "id": "gc-16", "nombre": "Emilio Vargas", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-17", "nombre": "Enoli Paredes", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-18", "nombre": "Antonio Santos", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-19", "nombre": "Hansel Robles", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-20", "nombre": "Alberto Pacheco", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-21", "nombre": "José López", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-22", "nombre": "Richard Rodríguez", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-23", "nombre": "Joel César", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-24", "nombre": "Dinelson Lamet", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-25", "nombre": "Ronel Blanco", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-26", "nombre": "Yovanny Cruz", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-27", "nombre": "Wellington Díaz", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-28", "nombre": "Frank Garcés", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-29", "nombre": "Kelvin Cáceres", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-30", "nombre": "Cristopher Molina", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-31", "nombre": "Williams Jerez", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-32", "nombre": "Helcris Olivarez", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-33", "nombre": "Wandisson Charles", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-34", "nombre": "Bryan Rodríguez", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-35", "nombre": "Anderson Pilar", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" },
-  { "id": "gc-36", "nombre": "Wily Peralta", "posicion": "P", "equipo_origen": "Gigantes del Cibao", "estatus": "Nativo" }
+  {
+    "id": "te-01",
+    "nombre": "Domingo Acevedo",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 5,
+      "ip": 9.1,
+      "era": 3.86,
+      "so": 8,
+      "bb": 2,
+      "sv": 0,
+      "war": -0.2
+    }
+  },
+  {
+    "id": "te-02",
+    "nombre": "Rodrigo Benoit",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 2,
+      "ip": 1.2,
+      "era": 0,
+      "so": 2,
+      "bb": 1,
+      "sv": 0,
+      "war": 0.02
+    }
+  },
+  {
+    "id": "te-03",
+    "nombre": "Roansy Contreras",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 1,
+      "era": 9,
+      "so": 1,
+      "bb": 2,
+      "sv": 0,
+      "war": -0.02
+    }
+  },
+  {
+    "id": "te-04",
+    "nombre": "Ronaldo Alesandro",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 10,
+      "ip": 10.2,
+      "era": 2.53,
+      "so": 8,
+      "bb": 5,
+      "sv": 1,
+      "war": 0
+    }
+  },
+  {
+    "id": "te-05",
+    "nombre": "Deyni Olivero",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 3,
+      "ip": 8.2,
+      "era": 6.23,
+      "so": 2,
+      "bb": 2,
+      "sv": 0,
+      "war": 0.13
+    }
+  },
+  {
+    "id": "te-06",
+    "nombre": "Ángel Felipe",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 16,
+      "ip": 15,
+      "era": 5.4,
+      "so": 20,
+      "bb": 6,
+      "sv": 0,
+      "war": 0.26
+    }
+  },
+  {
+    "id": "te-07",
+    "nombre": "Juan Carela",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 0.1,
+      "era": 108,
+      "so": 0,
+      "bb": 0,
+      "sv": 0,
+      "war": 0
+    }
+  },
+  {
+    "id": "te-08",
+    "nombre": "Yaramil Hiraldo",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "ip": 3.2,
+      "era": 9.82,
+      "so": 5,
+      "bb": 1,
+      "sv": 0,
+      "war": -0.16
+    }
+  },
+  {
+    "id": "te-09",
+    "nombre": "Emailin Montilla",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 12,
+      "ip": 6.1,
+      "era": 9.95,
+      "so": 7,
+      "bb": 7,
+      "sv": 0,
+      "war": -0.37
+    }
+  },
+  {
+    "id": "te-10",
+    "nombre": "Luis Manuel Rodríguez",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 5,
+      "ip": 4,
+      "era": 2.25,
+      "so": 5,
+      "bb": 4,
+      "sv": 0,
+      "war": 0.02
+    }
+  },
+  {
+    "id": "te-11",
+    "nombre": "Phillips Valdez",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 20,
+      "ip": 20.2,
+      "era": 4.35,
+      "so": 12,
+      "bb": 9,
+      "sv": 0,
+      "war": 0.08
+    }
+  },
+  {
+    "id": "te-12",
+    "nombre": "Misael Tamarez",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 2,
+      "ip": 2,
+      "era": 0,
+      "so": 2,
+      "bb": 1,
+      "sv": 0,
+      "war": 0.02
+    }
+  },
+  {
+    "id": "te-13",
+    "nombre": "Cam Robinson",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 2,
+      "ip": 2,
+      "era": 0,
+      "so": 2,
+      "bb": 0,
+      "sv": 0,
+      "war": 0.02
+    }
+  },
+  {
+    "id": "te-14",
+    "nombre": "Héctor Yan",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "ip": 2.2,
+      "era": 10.12,
+      "so": 3,
+      "bb": 4,
+      "sv": 0,
+      "war": -0.03
+    }
+  },
+  {
+    "id": "te-15",
+    "nombre": "Juan Zapata",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 0.2,
+      "era": 0,
+      "so": 1,
+      "bb": 0,
+      "sv": 0,
+      "war": 0.02
+    }
+  },
+  {
+    "id": "te-16",
+    "nombre": "Antonio Jiménez",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 1,
+      "era": 0,
+      "so": 1,
+      "bb": 0,
+      "sv": 0,
+      "war": 0.03
+    }
+  },
+  {
+    "id": "te-17",
+    "nombre": "José Adames",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "ip": 2.2,
+      "era": 10.12,
+      "so": 5,
+      "bb": 3,
+      "sv": 0,
+      "war": 0.09
+    }
+  },
+  {
+    "id": "te-18",
+    "nombre": "Gerson Moreno",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "ip": 2.2,
+      "era": 10.12,
+      "so": 2,
+      "bb": 5,
+      "sv": 0,
+      "war": -0.08
+    }
+  },
+  {
+    "id": "te-19",
+    "nombre": "Reymin Guduan",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 15,
+      "ip": 8,
+      "era": 6.75,
+      "so": 7,
+      "bb": 2,
+      "sv": 0,
+      "war": 0.18
+    }
+  },
+  {
+    "id": "te-20",
+    "nombre": "Onil Pérez",
+    "posicion": "C",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 13,
+      "avg": 0.222,
+      "obp": 0.222,
+      "slg": 0.259,
+      "ops": 0.481,
+      "hr": 0,
+      "sb": 0,
+      "war": -0.1
+    }
+  },
+  {
+    "id": "te-21",
+    "nombre": "Julio E. Rodríguez",
+    "posicion": "C",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 7,
+      "avg": 0.333,
+      "obp": 0.455,
+      "slg": 0.778,
+      "ops": 1.233,
+      "hr": 1,
+      "sb": 0,
+      "war": 0.27
+    }
+  },
+  {
+    "id": "te-22",
+    "nombre": "Pedro Severino",
+    "posicion": "C",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 23,
+      "avg": 0.212,
+      "obp": 0.306,
+      "slg": 0.385,
+      "ops": 0.691,
+      "hr": 2,
+      "sb": 2,
+      "war": 0.19
+    }
+  },
+  {
+    "id": "te-23",
+    "nombre": "Wilmer Difo",
+    "posicion": "INF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 21,
+      "avg": 0.111,
+      "obp": 0.273,
+      "slg": 0.185,
+      "ops": 0.458,
+      "hr": 0,
+      "sb": 0,
+      "war": -0.13
+    }
+  },
+  {
+    "id": "te-24",
+    "nombre": "Rafael Lantigua",
+    "posicion": "INF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 24,
+      "avg": 0.288,
+      "obp": 0.382,
+      "slg": 0.305,
+      "ops": 0.687,
+      "hr": 0,
+      "sb": 0,
+      "war": 0.38
+    }
+  },
+  {
+    "id": "te-25",
+    "nombre": "Francisco Urbaez",
+    "posicion": "INF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 17,
+      "avg": 0.294,
+      "obp": 0.385,
+      "slg": 0.676,
+      "ops": 1.061,
+      "hr": 3,
+      "sb": 1,
+      "war": 0.54
+    }
+  },
+  {
+    "id": "te-26",
+    "nombre": "Rainer Núñez",
+    "posicion": "INF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "avg": 0.25,
+      "obp": 0.25,
+      "slg": 0.25,
+      "ops": 0.5,
+      "hr": 0,
+      "sb": 1,
+      "war": -0.12
+    }
+  },
+  {
+    "id": "te-27",
+    "nombre": "Eguy Rosario",
+    "posicion": "INF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 6,
+      "avg": 0.25,
+      "obp": 0.286,
+      "slg": 0.45,
+      "ops": 0.736,
+      "hr": 1,
+      "sb": 0,
+      "war": 0.07
+    }
+  },
+  {
+    "id": "te-28",
+    "nombre": "Enmanuel Valdez",
+    "posicion": "INF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 18,
+      "avg": 0.212,
+      "obp": 0.366,
+      "slg": 0.515,
+      "ops": 0.881,
+      "hr": 2,
+      "sb": 0,
+      "war": 0.31
+    }
+  },
+  {
+    "id": "te-29",
+    "nombre": "Ismael Alcántara",
+    "posicion": "OF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 12,
+      "avg": 0.2,
+      "obp": 0.333,
+      "slg": 0.8,
+      "ops": 1.133,
+      "hr": 1,
+      "sb": 0,
+      "war": 0.02
+    }
+  },
+  {
+    "id": "te-30",
+    "nombre": "Gilberto Celestino",
+    "posicion": "OF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 28,
+      "avg": 0.261,
+      "obp": 0.328,
+      "slg": 0.333,
+      "ops": 0.661,
+      "hr": 0,
+      "sb": 16,
+      "war": 0.55
+    }
+  },
+  {
+    "id": "te-31",
+    "nombre": "Félix Reyes",
+    "posicion": "OF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 15,
+      "avg": 0.414,
+      "obp": 0.444,
+      "slg": 0.655,
+      "ops": 1.099,
+      "hr": 2,
+      "sb": 0,
+      "war": 0.96
+    }
+  },
+  {
+    "id": "te-32",
+    "nombre": "Mike Rosario",
+    "posicion": "OF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 7,
+      "avg": 0.167,
+      "obp": 0.154,
+      "slg": 0.333,
+      "ops": 0.487,
+      "hr": 0,
+      "sb": 1,
+      "war": -0.09
+    }
+  },
+  {
+    "id": "te-33",
+    "nombre": "Ronny Simón",
+    "posicion": "OF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 25,
+      "avg": 0.298,
+      "obp": 0.419,
+      "slg": 0.5,
+      "ops": 0.919,
+      "hr": 3,
+      "sb": 11,
+      "war": 1.63
+    }
+  },
+  {
+    "id": "te-34",
+    "nombre": "Zoilo Almonte",
+    "posicion": "OF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 5,
+      "avg": 0.273,
+      "obp": 0.333,
+      "slg": 0.273,
+      "ops": 0.606,
+      "hr": 0,
+      "sb": 0,
+      "war": -0.12
+    }
+  },
+  {
+    "id": "te-35",
+    "nombre": "Sal Romano",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Importado",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 1,
+      "era": 0,
+      "so": 2,
+      "bb": 1,
+      "sv": 0,
+      "war": 0.01
+    }
+  },
+  {
+    "id": "te-36",
+    "nombre": "Juan Hillman",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Importado"
+  },
+  {
+    "id": "te-37",
+    "nombre": "Ernesto Martínez",
+    "posicion": "INF",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Importado",
+    "stats": {
+      "season": "2025-26",
+      "g": 6,
+      "avg": 0.385,
+      "obp": 0.5,
+      "slg": 0.462,
+      "ops": 0.962,
+      "hr": 0,
+      "sb": 2,
+      "war": 0.33
+    }
+  },
+  {
+    "id": "te-38",
+    "nombre": "Chris Vallimont",
+    "posicion": "P",
+    "equipo_origen": "Toros del Este",
+    "estatus": "Importado"
+  },
+  {
+    "id": "gc-01",
+    "nombre": "Aristides Aquino",
+    "posicion": "OF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 9,
+      "avg": 0.091,
+      "obp": 0.083,
+      "slg": 0.182,
+      "ops": 0.265,
+      "hr": 0,
+      "sb": 0,
+      "war": -0.19
+    }
+  },
+  {
+    "id": "gc-02",
+    "nombre": "Ricardo Céspedes",
+    "posicion": "OF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2025-26",
+      "g": 2,
+      "avg": 0,
+      "obp": 0,
+      "slg": 0,
+      "ops": 0,
+      "hr": 0,
+      "sb": 0,
+      "war": -0.05
+    }
+  },
+  {
+    "id": "gc-03",
+    "nombre": "Deyvison De Los Santos",
+    "posicion": "INF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 24,
+      "avg": 0.27,
+      "obp": 0.337,
+      "slg": 0.36,
+      "ops": 0.697,
+      "hr": 2,
+      "sb": 3,
+      "war": -0.06
+    }
+  },
+  {
+    "id": "gc-04",
+    "nombre": "Yordany De Los Santos",
+    "posicion": "INF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo"
+  },
+  {
+    "id": "gc-05",
+    "nombre": "Geraldi Díaz",
+    "posicion": "C",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "avg": 0,
+      "obp": 0,
+      "slg": 0,
+      "ops": 0,
+      "hr": 0,
+      "sb": 0,
+      "war": -0.08
+    }
+  },
+  {
+    "id": "gc-06",
+    "nombre": "Carlos Franco",
+    "posicion": "INF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 13,
+      "avg": 0.087,
+      "obp": 0.192,
+      "slg": 0.13,
+      "ops": 0.322,
+      "hr": 0,
+      "sb": 0,
+      "war": -0.35
+    }
+  },
+  {
+    "id": "gc-07",
+    "nombre": "Kelvin Gutiérrez",
+    "posicion": "INF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 20,
+      "avg": 0.162,
+      "obp": 0.279,
+      "slg": 0.189,
+      "ops": 0.468,
+      "hr": 0,
+      "sb": 1,
+      "war": -0.29
+    }
+  },
+  {
+    "id": "gc-08",
+    "nombre": "Gilberto Jiménez",
+    "posicion": "OF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 5,
+      "avg": 0.25,
+      "obp": 0.286,
+      "slg": 0.417,
+      "ops": 0.703,
+      "hr": 0,
+      "sb": 0,
+      "war": 0.04
+    }
+  },
+  {
+    "id": "gc-09",
+    "nombre": "Hendry Méndez",
+    "posicion": "OF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 12,
+      "avg": 0.208,
+      "obp": 0.259,
+      "slg": 0.333,
+      "ops": 0.592,
+      "hr": 0,
+      "sb": 1,
+      "war": 0.02
+    }
+  },
+  {
+    "id": "gc-10",
+    "nombre": "Melvin Mercedes",
+    "posicion": "INF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "avg": 0,
+      "obp": 0,
+      "slg": 0,
+      "ops": 0,
+      "hr": 0,
+      "sb": 0,
+      "war": -0.03
+    }
+  },
+  {
+    "id": "gc-11",
+    "nombre": "Carlos Peguero",
+    "posicion": "OF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 16,
+      "avg": 0.321,
+      "obp": 0.406,
+      "slg": 0.607,
+      "ops": 1.013,
+      "hr": 2,
+      "sb": 0,
+      "war": 0.37
+    }
+  },
+  {
+    "id": "gc-12",
+    "nombre": "Pablo Reyes",
+    "posicion": "INF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 16,
+      "avg": 0.25,
+      "obp": 0.373,
+      "slg": 0.411,
+      "ops": 0.784,
+      "hr": 2,
+      "sb": 0,
+      "war": 0.17
+    }
+  },
+  {
+    "id": "gc-13",
+    "nombre": "Noelvi Marte",
+    "posicion": "INF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 27,
+      "avg": 0.286,
+      "obp": 0.333,
+      "slg": 0.509,
+      "ops": 0.842,
+      "hr": 6,
+      "sb": 14,
+      "war": 0.66
+    }
+  },
+  {
+    "id": "gc-14",
+    "nombre": "Jair Camargo",
+    "posicion": "C",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Importado",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "avg": 0,
+      "obp": 0.4,
+      "slg": 0,
+      "ops": 0.4,
+      "hr": 0,
+      "sb": 0,
+      "war": 0
+    }
+  },
+  {
+    "id": "gc-15",
+    "nombre": "Noah Mendlinger",
+    "posicion": "INF",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Importado"
+  },
+  {
+    "id": "gc-16",
+    "nombre": "Emilio Vargas",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 2,
+      "ip": 5,
+      "era": 5.4,
+      "so": 6,
+      "bb": 2,
+      "sv": 0,
+      "war": 0.14
+    }
+  },
+  {
+    "id": "gc-17",
+    "nombre": "Enoli Paredes",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 8,
+      "ip": 5.2,
+      "era": 9.53,
+      "so": 5,
+      "bb": 4,
+      "sv": 0,
+      "war": -0.19
+    }
+  },
+  {
+    "id": "gc-18",
+    "nombre": "Antonio Santos",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "ip": 14.2,
+      "era": 6.75,
+      "so": 13,
+      "bb": 5,
+      "sv": 0,
+      "war": 0.19
+    }
+  },
+  {
+    "id": "gc-19",
+    "nombre": "Hansel Robles",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 14,
+      "ip": 13,
+      "era": 6.92,
+      "so": 13,
+      "bb": 5,
+      "sv": 0,
+      "war": 0.12
+    }
+  },
+  {
+    "id": "gc-20",
+    "nombre": "Alberto Pacheco",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 1,
+      "era": 0,
+      "so": 1,
+      "bb": 0,
+      "sv": 0,
+      "war": 0.03
+    }
+  },
+  {
+    "id": "gc-21",
+    "nombre": "José López",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "ip": 2,
+      "era": 4.5,
+      "so": 1,
+      "bb": 3,
+      "sv": 0,
+      "war": -0.26
+    }
+  },
+  {
+    "id": "gc-22",
+    "nombre": "Richard Rodríguez",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 4,
+      "ip": 3.1,
+      "era": 10.8,
+      "so": 3,
+      "bb": 1,
+      "sv": 0,
+      "war": -0.01
+    }
+  },
+  {
+    "id": "gc-23",
+    "nombre": "Joel César",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 11,
+      "ip": 8,
+      "era": 5.62,
+      "so": 2,
+      "bb": 4,
+      "sv": 1,
+      "war": -0.22
+    }
+  },
+  {
+    "id": "gc-24",
+    "nombre": "Dinelson Lamet",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2025-26",
+      "g": 2,
+      "ip": 3.2,
+      "era": 9.82,
+      "so": 4,
+      "bb": 0,
+      "sv": 0,
+      "war": 0.15
+    }
+  },
+  {
+    "id": "gc-25",
+    "nombre": "Ronel Blanco",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 5,
+      "era": 7.2,
+      "so": 6,
+      "bb": 1,
+      "sv": 0,
+      "war": 0.08
+    }
+  },
+  {
+    "id": "gc-26",
+    "nombre": "Yovanny Cruz",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 6,
+      "ip": 5.2,
+      "era": 1.59,
+      "so": 10,
+      "bb": 1,
+      "sv": 1,
+      "war": 0.24
+    }
+  },
+  {
+    "id": "gc-27",
+    "nombre": "Wellington Díaz",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 1,
+      "era": 18,
+      "so": 0,
+      "bb": 2,
+      "sv": 0,
+      "war": -0.08
+    }
+  },
+  {
+    "id": "gc-28",
+    "nombre": "Frank Garcés",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 0.1,
+      "era": 81,
+      "so": 0,
+      "bb": 2,
+      "sv": 0,
+      "war": -0.03
+    }
+  },
+  {
+    "id": "gc-29",
+    "nombre": "Kelvin Cáceres",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 1,
+      "era": 0,
+      "so": 1,
+      "bb": 0,
+      "sv": 0,
+      "war": 0.02
+    }
+  },
+  {
+    "id": "gc-30",
+    "nombre": "Cristopher Molina",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 9,
+      "ip": 19.1,
+      "era": 3.26,
+      "so": 16,
+      "bb": 6,
+      "sv": 0,
+      "war": 0.29
+    }
+  },
+  {
+    "id": "gc-31",
+    "nombre": "Williams Jerez",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 2,
+      "ip": 1.1,
+      "era": 0,
+      "so": 0,
+      "bb": 0,
+      "sv": 0,
+      "war": 0.03
+    }
+  },
+  {
+    "id": "gc-32",
+    "nombre": "Helcris Olivarez",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 3,
+      "ip": 2,
+      "era": 9,
+      "so": 5,
+      "bb": 4,
+      "sv": 0,
+      "war": 0.01
+    }
+  },
+  {
+    "id": "gc-33",
+    "nombre": "Wandisson Charles",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 1,
+      "ip": 1.1,
+      "era": 13.5,
+      "so": 2,
+      "bb": 1,
+      "sv": 0,
+      "war": -0.04
+    }
+  },
+  {
+    "id": "gc-34",
+    "nombre": "Bryan Rodríguez",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 8,
+      "ip": 12.2,
+      "era": 4.97,
+      "so": 14,
+      "bb": 1,
+      "sv": 0,
+      "war": 0.41
+    }
+  },
+  {
+    "id": "gc-35",
+    "nombre": "Anderson Pilar",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 7,
+      "ip": 6.2,
+      "era": 1.35,
+      "so": 7,
+      "bb": 5,
+      "sv": 2,
+      "war": 0.06
+    }
+  },
+  {
+    "id": "gc-36",
+    "nombre": "Wily Peralta",
+    "posicion": "P",
+    "equipo_origen": "Gigantes del Cibao",
+    "estatus": "Nativo",
+    "stats": {
+      "season": "2026-27",
+      "g": 5,
+      "ip": 20,
+      "era": 0.9,
+      "so": 19,
+      "bb": 7,
+      "sv": 0,
+      "war": 0.54
+    }
+  }
 ]

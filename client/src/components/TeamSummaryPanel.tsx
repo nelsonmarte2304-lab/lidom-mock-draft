@@ -1,3 +1,4 @@
+import { Bot } from 'lucide-react';
 import { MAX_IMPORTS_PER_TEAM, MIN_NATIVES_PER_TEAM, TOTAL_ROUNDS, getTeamCounts } from '../../../shared/rules';
 import { LIDOM_TEAMS, RoomState } from '../../../shared/types';
 import { TeamLogo } from './TeamLogo';
@@ -36,8 +37,17 @@ export function TeamSummaryPanel({ roomState }: TeamSummaryPanelProps) {
                     <div className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
                       {slot.seed}° {team.name}
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                      {owner ? owner.name : 'Comisionado (Host)'}
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                      {slot.isBot ? (
+                        <>
+                          <Bot className="w-3 h-3" />
+                          Bot CPU
+                        </>
+                      ) : owner ? (
+                        owner.name
+                      ) : (
+                        'Comisionado (Host)'
+                      )}
                     </div>
                   </div>
                 </div>

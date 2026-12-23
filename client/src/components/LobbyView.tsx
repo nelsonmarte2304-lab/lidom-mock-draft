@@ -2,9 +2,12 @@ import { useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
+  Bot,
   Check,
   Clock,
   Copy,
+  Crown,
+  Download,
   Link2,
   ListFilter,
   Moon,
@@ -15,8 +18,9 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { LIDOM_ROUND_ORDER } from '../../../shared/rules';
-import { ALL_TEAM_IDS, LIDOM_TEAMS, RoomState, TeamId } from '../../../shared/types';
+import { ALL_TEAM_IDS, LIDOM_TEAMS, Player, PlayerInput, RoomState, TeamId } from '../../../shared/types';
 import { useTheme } from '../context/ThemeContext';
+import { downloadRoomBackupJson } from '../utils/exportDraft';
 import { PlayerPoolModal } from './PlayerPoolModal';
 import { TeamLogo } from './TeamLogo';
 
@@ -31,12 +35,15 @@ interface LobbyViewProps {
     claimTeam: (teamId: TeamId) => Promise<unknown>;
     releaseTeam: (teamId: TeamId) => Promise<unknown>;
     assignTeam: (teamId: TeamId, targetClientId: string | null) => Promise<unknown>;
+    setTeamBot: (teamId: TeamId, isBot: boolean) => Promise<unknown>;
     setTimer: (durationSec: number | null) => Promise<unknown>;
+    setAutoPick: (enabled: boolean) => Promise<unknown>;
+    transferHost: (targetClientId: string) => Promise<unknown>;
     startDraft: () => Promise<unknown>;
-    addPlayer: (p: { nombre: string; posicion: 'P' | 'C' | 'INF' | 'OF'; equipo_origen: string; estatus: 'Nativo' | 'Importado' }) => Promise<unknown>;
-    updatePlayer: (p: { id: string; nombre: string; posicion: 'P' | 'C' | 'INF' | 'OF'; equipo_origen: string; estatus: 'Nativo' | 'Importado' }) => Promise<unknown>;
+    addPlayer: (p: PlayerInput) => Promise<unknown>;
+    updatePlayer: (p: Player) => Promise<unknown>;
     deletePlayer: (id: string) => Promise<unknown>;
-    importPlayers: (players: { nombre: string; posicion: 'P' | 'C' | 'INF' | 'OF'; equipo_origen: string; estatus: 'Nativo' | 'Importado' }[], mode: 'append' | 'replace') => Promise<unknown>;
+    importPlayers: (players: PlayerInput[], mode: 'append' | 'replace') => Promise<unknown>;
   };
 }
 
@@ -248,16 +255,19 @@ export function LobbyView({
                       {isHost ? (
                         <select
                           aria-label={`Asignar ${team.name}`}
-                          value={slot.ownerClientId ?? ''}
-                          onChange={(e) =>
-                            actions.assignTeam(
-                              slot.teamId,
-                              e.target.value ? e.target.value : null,
-                            )
-                          }
+                          value={slot.isBot ? '__BOT__' : (slot.ownerClientId ?? '')}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (val === '__BOT__') {
+                              actions.setTeamBot(slot.teamId, true);
+                            } else {
+                              actions.assignTeam(slot.teamId, val ? val : null);
+                            }
+                          }}
                           className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-300"
                         >
                           <option value="">Sin asignar (Host)</option>
+                          <option value="__BOT__">🤖 Bot (CPU)</option>
                           {roomState.participants.map((p) => (
                             <option key={p.clientId} value={p.clientId}>
                               {p.name}
@@ -265,6 +275,11 @@ export function LobbyView({
                             </option>
                           ))}
                         </select>
+                      ) : slot.isBot ? (
+                        <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
+                          <Bot className="w-3.5 h-3.5" />
+                          Bot CPU
+                        </span>
                       ) : isMine ? (
                         <button
                           type="button"
@@ -366,6 +381,24 @@ export function LobbyView({
                     );
                   })}
                 </div>
+
+                <label className="mt-3 flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                  <div>
+                    <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                      Auto-Pick al vencer el reloj
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Usa la cola privada del equipo o el mejor disponible
+                    </div>
+                  </div>
+                  <input
+                    type="checkbox"
+                    disabled={!isHost}
+                    checked={roomState.autoPickOnExpire}
+                    onChange={(e) => actions.setAutoPick(e.target.checked)}
+                    className="h-4 w-4 rounded accent-slate-900 dark:accent-slate-100"
+                  />
+                </label>
               </div>
 
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -378,14 +411,27 @@ export function LobbyView({
                   </div>
                 </div>
                 {isHost && (
-                  <button
-                    type="button"
-                    onClick={() => setPoolOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
-                  >
-                    <ListFilter className="w-3.5 h-3.5" />
-                    Editar / Cargar
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        downloadRoomBackupJson(roomState);
+                        onNotify('Respaldo JSON descargado');
+                      }}
+                      title="Descargar respaldo JSON de la sala"
+                      className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPoolOpen(true)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+                    >
+                      <ListFilter className="w-3.5 h-3.5" />
+                      Editar / Cargar
+                    </button>
+                  </div>
                 )}
               </div>
 
@@ -441,6 +487,17 @@ export function LobbyView({
                         )}
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
+                        {isHost && p.clientId !== clientId && p.connected && (
+                          <button
+                            type="button"
+                            onClick={() => actions.transferHost(p.clientId)}
+                            title="Ceder control de Comisionado (Host)"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 mr-1"
+                          >
+                            <Crown className="w-3 h-3" />
+                            Dar Host
+                          </button>
+                        )}
                         {ownedTeams.length > 0 ? (
                           ownedTeams.map((tid) => (
                             <span

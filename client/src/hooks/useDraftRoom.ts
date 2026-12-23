@@ -4,6 +4,7 @@ import { getCurrentSlot } from '../../../shared/rules';
 import {
   AckResponse,
   ClientToServerEvents,
+  DraftPick,
   Player,
   PlayerInput,
   RoomEventNotice,
@@ -21,6 +22,8 @@ import {
 const CLIENT_ID_KEY = 'lidom_draft_client_id';
 const USER_NAME_KEY = 'lidom_draft_user_name';
 const MUTE_KEY = 'lidom_draft_muted';
+const ANNOUNCEMENTS_KEY = 'lidom_draft_announcements';
+const BACKUP_KEY = 'lidom_last_room_backup';
 
 function getOrCreateClientId(): string {
   try {
@@ -53,6 +56,18 @@ export function saveUserName(name: string): void {
   }
 }
 
+export function getLocalRoomBackup(): RoomState | null {
+  try {
+    const raw = localStorage.getItem(BACKUP_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as RoomState;
+    if (!parsed || !Array.isArray(parsed.teams) || parsed.teams.length !== 4) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export interface ToastItem {
   id: string;
   type: RoomEventNotice['type'] | 'error';
@@ -67,6 +82,15 @@ export function useDraftRoom() {
   const [clockOffsetMs, setClockOffsetMs] = useState(0);
   const [remainingSec, setRemainingSec] = useState<number>(0);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [queue, setQueue] = useState<string[]>([]);
+  const [activeAnnouncement, setActiveAnnouncement] = useState<DraftPick | null>(null);
+  const [tvMode, setTvMode] = useState<boolean>(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('tv') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [muted, setMuted] = useState<boolean>(() => {
     try {
       return localStorage.getItem(MUTE_KEY) === 'true';
@@ -74,11 +98,22 @@ export function useDraftRoom() {
       return false;
     }
   });
+  const [announcementsEnabled, setAnnouncementsEnabled] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(ANNOUNCEMENTS_KEY);
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  });
 
   const activeCodeRef = useRef<string | null>(null);
   const lastSoundMarkerRef = useRef<string>('');
   const mutedRef = useRef(muted);
   mutedRef.current = muted;
+  const announcementsEnabledRef = useRef(announcementsEnabled);
+  announcementsEnabledRef.current = announcementsEnabled;
+  const announcementTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const pushToast = useCallback((type: ToastItem['type'], message: string) => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -100,16 +135,68 @@ export function useDraftRoom() {
     });
   }, []);
 
-  const applyRoomState = useCallback((next: RoomState) => {
-    activeCodeRef.current = next.code;
-    setClockOffsetMs(next.serverTime - Date.now());
-    setRoomState(next);
-
-    const targetPath = `/sala/${next.code}`;
-    if (window.location.pathname.toUpperCase() !== targetPath.toUpperCase()) {
-      window.history.pushState(null, '', targetPath);
-    }
+  const toggleAnnouncements = useCallback(() => {
+    setAnnouncementsEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(ANNOUNCEMENTS_KEY, String(next));
+      } catch {
+        // ignore
+      }
+      if (!next) setActiveAnnouncement(null);
+      return next;
+    });
   }, []);
+
+  const dismissAnnouncement = useCallback(() => {
+    if (announcementTimerRef.current) {
+      clearTimeout(announcementTimerRef.current);
+      announcementTimerRef.current = null;
+    }
+    setActiveAnnouncement(null);
+  }, []);
+
+  const toggleTvMode = useCallback(() => {
+    setTvMode((prev) => {
+      const next = !prev;
+      try {
+        const url = new URL(window.location.href);
+        if (next) url.searchParams.set('tv', '1');
+        else url.searchParams.delete('tv');
+        window.history.replaceState(null, '', url.pathname + url.search);
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+
+  const applyRoomState = useCallback(
+    (next: RoomState) => {
+      activeCodeRef.current = next.code;
+      setClockOffsetMs(next.serverTime - Date.now());
+      setRoomState(next);
+
+      // Keep local queue pruned to available players
+      const availableSet = new Set(next.availablePlayers.map((p) => p.id));
+      setQueue((prev) => prev.filter((id) => availableSet.has(id)));
+
+      if (next.hostClientId === clientId) {
+        try {
+          localStorage.setItem(BACKUP_KEY, JSON.stringify(next));
+        } catch {
+          // ignore storage quota errors
+        }
+      }
+
+      const targetPath = `/sala/${next.code}`;
+      if (window.location.pathname.toUpperCase() !== targetPath.toUpperCase()) {
+        const search = window.location.search;
+        window.history.pushState(null, '', `${targetPath}${search}`);
+      }
+    },
+    [clientId],
+  );
 
   useEffect(() => {
     const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io({
@@ -139,8 +226,21 @@ export function useDraftRoom() {
       applyRoomState(state);
     });
 
+    socket.on('room:queue', (serverQueue) => {
+      setQueue(serverQueue);
+    });
+
     socket.on('room:event', (notice) => {
       pushToast(notice.type, notice.message);
+      if (notice.type === 'pick' && notice.pick && !notice.pick.passed && notice.pick.player) {
+        if (announcementsEnabledRef.current) {
+          if (announcementTimerRef.current) clearTimeout(announcementTimerRef.current);
+          setActiveAnnouncement(notice.pick);
+          announcementTimerRef.current = setTimeout(() => {
+            setActiveAnnouncement(null);
+          }, 3400);
+        }
+      }
       if (!mutedRef.current) {
         if (notice.type === 'pick') playPickConfirm();
         if (notice.type === 'timer') playTimeExpired();
@@ -148,6 +248,7 @@ export function useDraftRoom() {
     });
 
     return () => {
+      if (announcementTimerRef.current) clearTimeout(announcementTimerRef.current);
       socket.disconnect();
       socketRef.current = null;
     };
@@ -244,15 +345,62 @@ export function useDraftRoom() {
     [clientId, emitAck],
   );
 
+  const restoreRoom = useCallback(
+    (name: string, backup: RoomState) => {
+      saveUserName(name);
+      return emitAck('room:restore_room', { clientId, name, backup });
+    },
+    [clientId, emitAck],
+  );
+
   const leaveRoom = useCallback(() => {
     activeCodeRef.current = null;
     setRoomState(null);
-    if (window.location.pathname !== '/') {
+    setQueue([]);
+    setActiveAnnouncement(null);
+    setTvMode(false);
+    if (window.location.pathname !== '/' || window.location.search) {
       window.history.pushState(null, '', '/');
     }
   }, []);
 
   const code = roomState?.code ?? '';
+
+  const syncQueueToServer = useCallback(
+    (nextQueue: string[]) => {
+      setQueue(nextQueue);
+      const socket = socketRef.current;
+      if (socket && socket.connected && code) {
+        socket.emit('room:set_queue', { code, clientId, playerIds: nextQueue }, (res) => {
+          if (res.ok) setQueue(res.data);
+        });
+      }
+    },
+    [clientId, code],
+  );
+
+  const toggleQueue = useCallback(
+    (playerId: string) => {
+      const exists = queue.includes(playerId);
+      const next = exists
+        ? queue.filter((id) => id !== playerId)
+        : [...queue, playerId];
+      syncQueueToServer(next);
+    },
+    [queue, syncQueueToServer],
+  );
+
+  const moveQueue = useCallback(
+    (playerId: string, delta: -1 | 1) => {
+      const idx = queue.indexOf(playerId);
+      const target = idx + delta;
+      if (idx === -1 || target < 0 || target >= queue.length) return;
+      const next = [...queue];
+      [next[idx], next[target]] = [next[target], next[idx]];
+      syncQueueToServer(next);
+    },
+    [queue, syncQueueToServer],
+  );
 
   const actions = useMemo(
     () => ({
@@ -264,8 +412,14 @@ export function useDraftRoom() {
         emitAck('room:release_team', { code, clientId, teamId }),
       assignTeam: (teamId: TeamId, targetClientId: string | null) =>
         emitAck('room:assign_team', { code, clientId, teamId, targetClientId }),
+      setTeamBot: (teamId: TeamId, isBot: boolean) =>
+        emitAck('room:set_bot', { code, clientId, teamId, isBot }),
       setTimer: (durationSec: number | null) =>
         emitAck('room:set_timer', { code, clientId, durationSec }),
+      setAutoPick: (enabled: boolean) =>
+        emitAck('room:set_auto_pick', { code, clientId, enabled }),
+      transferHost: (targetClientId: string) =>
+        emitAck('room:transfer_host', { code, clientId, targetClientId }),
       startDraft: () => emitAck('room:start_draft', { code, clientId }),
       makePick: (playerId: string) =>
         emitAck('room:make_pick', { code, clientId, playerId }),
@@ -289,13 +443,14 @@ export function useDraftRoom() {
 
   const isHost = roomState?.hostClientId === clientId;
   const currentSlot = roomState ? getCurrentSlot(roomState) : null;
-  const currentTeamOwnerId = currentSlot
-    ? roomState?.teams.find((t) => t.teamId === currentSlot.teamId)?.ownerClientId ?? null
+  const currentTeamSlot = currentSlot
+    ? roomState?.teams.find((t) => t.teamId === currentSlot.teamId) ?? null
     : null;
   const canPickNow = Boolean(
     roomState?.phase === 'DRAFTING' &&
       currentSlot &&
-      (isHost || currentTeamOwnerId === clientId),
+      !currentTeamSlot?.isBot &&
+      (isHost || currentTeamSlot?.ownerClientId === clientId),
   );
 
   return {
@@ -304,13 +459,23 @@ export function useDraftRoom() {
     roomState,
     remainingSec,
     toasts,
+    queue,
+    toggleQueue,
+    moveQueue,
     muted,
     toggleMute,
+    announcementsEnabled,
+    toggleAnnouncements,
+    activeAnnouncement,
+    dismissAnnouncement,
+    tvMode,
+    toggleTvMode,
     isHost,
     currentSlot,
     canPickNow,
     createRoom,
     joinRoom,
+    restoreRoom,
     leaveRoom,
     pushToast,
     actions,

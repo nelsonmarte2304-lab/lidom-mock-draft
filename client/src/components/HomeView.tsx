@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Moon, Sun, Users, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Moon, Sun, Users, ShieldCheck, Clock, ArrowRight, RotateCcw, Upload } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import { getSavedUserName } from '../hooks/useDraftRoom';
-import { ALL_TEAM_IDS } from '../../../shared/types';
+import { getLocalRoomBackup, getSavedUserName } from '../hooks/useDraftRoom';
+import { ALL_TEAM_IDS, RoomState } from '../../../shared/types';
 import { TeamLogo } from './TeamLogo';
 
 interface HomeViewProps {
@@ -10,6 +10,8 @@ interface HomeViewProps {
   connected: boolean;
   onCreateRoom: (name: string) => Promise<unknown>;
   onJoinRoom: (code: string, name: string) => Promise<unknown>;
+  onRestoreRoom: (name: string, backup: RoomState) => Promise<unknown>;
+  onNotify: (msg: string) => void;
 }
 
 export function HomeView({
@@ -17,11 +19,14 @@ export function HomeView({
   connected,
   onCreateRoom,
   onJoinRoom,
+  onRestoreRoom,
+  onNotify,
 }: HomeViewProps) {
   const { theme, toggleTheme } = useTheme();
   const [name, setName] = useState(() => getSavedUserName());
   const [joinCode, setJoinCode] = useState(initialCode.toUpperCase());
-  const [busy, setBusy] = useState<'create' | 'join' | null>(null);
+  const [busy, setBusy] = useState<'create' | 'join' | 'restore' | null>(null);
+  const localBackup = useMemo(() => getLocalRoomBackup(), []);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,6 +42,30 @@ export function HomeView({
     setBusy('join');
     await onJoinRoom(joinCode.trim().toUpperCase(), name.trim());
     setBusy(null);
+  };
+
+  const handleRestoreLocal = async () => {
+    if (!localBackup) return;
+    setBusy('restore');
+    await onRestoreRoom(name.trim() || 'Comisionado', localBackup);
+    setBusy(null);
+  };
+
+  const handleRestoreFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const parsed = JSON.parse(String(reader.result)) as RoomState;
+        setBusy('restore');
+        await onRestoreRoom(name.trim() || 'Comisionado', parsed);
+        setBusy(null);
+      } catch {
+        onNotify('Archivo de respaldo JSON inválido');
+      }
+    };
+    reader.readAsText(file, 'UTF-8');
   };
 
   return (
@@ -170,6 +199,36 @@ export function HomeView({
                   {busy === 'join' ? 'Entrando...' : 'Entrar a Sala'}
                 </button>
               </form>
+            </div>
+
+            {/* Backup Restore */}
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs text-slate-500 dark:text-slate-400">
+                ¿Se pausó un draft anterior?
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {localBackup && (
+                  <button
+                    type="button"
+                    disabled={!connected || busy !== null}
+                    onClick={handleRestoreLocal}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-700"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    Restaurar Sala {localBackup.code} ({localBackup.picks.length}/24)
+                  </button>
+                )}
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
+                  <Upload className="w-3.5 h-3.5" />
+                  Subir respaldo JSON
+                  <input
+                    type="file"
+                    accept=".json"
+                    onChange={handleRestoreFile}
+                    className="hidden"
+                  />
+                </label>
+              </div>
             </div>
           </div>
 

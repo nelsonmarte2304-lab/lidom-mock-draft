@@ -1,5 +1,15 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, Check, Search, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowDown,
+  ArrowUp,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Search,
+  Star,
+  X,
+} from 'lucide-react';
 import { getTeamCounts, normalizeSearchText } from '../../../shared/rules';
 import {
   DraftSlot,
@@ -9,14 +19,20 @@ import {
   PlayerStatus,
   RoomState,
 } from '../../../shared/types';
+import { formatPlayerStatsLine } from '../utils/exportDraft';
 import { TeamLogo, resolveOriginTeamId } from './TeamLogo';
 
 interface AvailablePlayersPanelProps {
   roomState: RoomState;
   currentSlot: DraftSlot | null;
   canPickNow: boolean;
+  queue: string[];
+  onToggleQueue: (playerId: string) => void;
+  onMoveQueue: (playerId: string, delta: -1 | 1) => void;
   onSelectPlayer: (playerId: string) => Promise<unknown>;
 }
+
+type SortKey = 'default' | 'war' | 'ops' | 'avg' | 'era' | 'so' | 'name';
 
 const POSITIONS: Array<'ALL' | PlayerPosition> = ['ALL', 'P', 'C', 'INF', 'OF'];
 const STATUSES: Array<'ALL' | PlayerStatus> = ['ALL', 'Nativo', 'Importado'];
@@ -25,12 +41,17 @@ export function AvailablePlayersPanel({
   roomState,
   currentSlot,
   canPickNow,
+  queue,
+  onToggleQueue,
+  onMoveQueue,
   onSelectPlayer,
 }: AvailablePlayersPanelProps) {
   const [search, setSearch] = useState('');
   const [posFilter, setPosFilter] = useState<'ALL' | PlayerPosition>('ALL');
   const [statusFilter, setStatusFilter] = useState<'ALL' | PlayerStatus>('ALL');
   const [originFilter, setOriginFilter] = useState<string>('ALL');
+  const [sortBy, setSortBy] = useState<SortKey>('default');
+  const [showQueue, setShowQueue] = useState(false);
   const [confirmPlayer, setConfirmPlayer] = useState<Player | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -49,17 +70,50 @@ export function AvailablePlayersPanel({
 
   const importLimitReached = Boolean(activeTeamCounts?.importLimitReached);
   const activeTeamName = currentSlot ? LIDOM_TEAMS[currentSlot.teamId].name : '';
+  const currentTeamSlot = currentSlot
+    ? roomState.teams.find((t) => t.teamId === currentSlot.teamId)
+    : null;
+
+  const queueSet = useMemo(() => new Set(queue), [queue]);
+  const queuedPlayers = useMemo(() => {
+    const byId = new Map(roomState.availablePlayers.map((p) => [p.id, p]));
+    return queue.map((id) => byId.get(id)).filter((p): p is Player => Boolean(p));
+  }, [queue, roomState.availablePlayers]);
 
   const filtered = useMemo(() => {
     const q = normalizeSearchText(search);
-    return roomState.availablePlayers.filter((p) => {
+    const list = roomState.availablePlayers.filter((p) => {
       if (posFilter !== 'ALL' && p.posicion !== posFilter) return false;
       if (statusFilter !== 'ALL' && p.estatus !== statusFilter) return false;
       if (originFilter !== 'ALL' && p.equipo_origen !== originFilter) return false;
       if (q && !normalizeSearchText(p.nombre).includes(q)) return false;
       return true;
     });
-  }, [roomState.availablePlayers, search, posFilter, statusFilter, originFilter]);
+
+    if (sortBy === 'default') return list;
+
+    return [...list].sort((a, b) => {
+      if (sortBy === 'name') {
+        return a.nombre.localeCompare(b.nombre, 'es');
+      }
+      if (sortBy === 'war') {
+        return (b.stats?.war ?? -99) - (a.stats?.war ?? -99);
+      }
+      if (sortBy === 'ops') {
+        return (b.stats?.ops ?? -99) - (a.stats?.ops ?? -99);
+      }
+      if (sortBy === 'avg') {
+        return (b.stats?.avg ?? -99) - (a.stats?.avg ?? -99);
+      }
+      if (sortBy === 'era') {
+        return (a.stats?.era ?? 999) - (b.stats?.era ?? 999);
+      }
+      if (sortBy === 'so') {
+        return (b.stats?.so ?? -99) - (a.stats?.so ?? -99);
+      }
+      return 0;
+    });
+  }, [roomState.availablePlayers, search, posFilter, statusFilter, originFilter, sortBy]);
 
   const handleConfirm = async () => {
     if (!confirmPlayer) return;
@@ -71,14 +125,16 @@ export function AvailablePlayersPanel({
 
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm flex flex-col overflow-hidden h-full">
-      <div className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
           <h2 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
-            Jugadores Disponibles ({filtered.length})
+            Disponibles ({filtered.length})
           </h2>
           {!canPickNow && currentSlot && (
-            <span className="text-[11px] text-slate-400">
-              Turno de {LIDOM_TEAMS[currentSlot.teamId].shortName}
+            <span className="text-[11px] text-slate-400 truncate">
+              {currentTeamSlot?.isBot
+                ? `Bot ${LIDOM_TEAMS[currentSlot.teamId].shortName} pensando...`
+                : `Turno de ${LIDOM_TEAMS[currentSlot.teamId].shortName}`}
             </span>
           )}
         </div>
@@ -104,24 +160,42 @@ export function AvailablePlayersPanel({
           />
         </div>
 
-        {/* Position & Status filters */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {POSITIONS.map((pos) => (
-            <button
-              key={pos}
-              type="button"
-              onClick={() => setPosFilter(pos)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
-                posFilter === pos
-                  ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-              }`}
-            >
-              {pos === 'ALL' ? 'Todos' : pos}
-            </button>
-          ))}
+        {/* Position & Sort */}
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <div className="flex flex-wrap items-center gap-1">
+            {POSITIONS.map((pos) => (
+              <button
+                key={pos}
+                type="button"
+                onClick={() => setPosFilter(pos)}
+                className={`px-2 py-1 rounded-lg text-xs font-medium transition-colors ${
+                  posFilter === pos
+                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                {pos === 'ALL' ? 'Todos' : pos}
+              </button>
+            ))}
+          </div>
+
+          <select
+            aria-label="Ordenar jugadores"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortKey)}
+            className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-700 dark:text-slate-300"
+          >
+            <option value="default">Orden original</option>
+            <option value="war">Mejor WAR</option>
+            <option value="ops">Mejor OPS</option>
+            <option value="avg">Mejor AVG</option>
+            <option value="era">Mejor ERA</option>
+            <option value="so">Más Ponches (K)</option>
+            <option value="name">Nombre (A–Z)</option>
+          </select>
         </div>
 
+        {/* Status & Origin Team */}
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1">
             {STATUSES.map((st) => (
@@ -129,7 +203,7 @@ export function AvailablePlayersPanel({
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                className={`px-2 py-1 rounded-lg text-xs font-medium border transition-colors ${
                   statusFilter === st
                     ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
                     : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -144,7 +218,7 @@ export function AvailablePlayersPanel({
             aria-label="Filtrar por equipo de origen"
             value={originFilter}
             onChange={(e) => setOriginFilter(e.target.value)}
-            className="ml-auto px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-700 dark:text-slate-300"
+            className="ml-auto px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-700 dark:text-slate-300"
           >
             <option value="ALL">Todos los equipos</option>
             {originTeams.map((eq) => (
@@ -153,6 +227,90 @@ export function AvailablePlayersPanel({
               </option>
             ))}
           </select>
+        </div>
+
+        {/* Watchlist Drawer Toggle */}
+        <div className="pt-1 border-t border-slate-100 dark:border-slate-800">
+          <button
+            type="button"
+            onClick={() => setShowQueue((v) => !v)}
+            className="w-full flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 py-1"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+              Mi Cola ({queuedPlayers.length})
+              {roomState.autoPickOnExpire && (
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-medium">
+                  Auto-Pick activo
+                </span>
+              )}
+            </span>
+            {showQueue ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
+
+          {showQueue && (
+            <div className="mt-1.5 max-h-40 overflow-y-auto space-y-1 pr-0.5">
+              {queuedPlayers.length === 0 ? (
+                <p className="text-[11px] text-slate-400 py-1">
+                  Toca ★ en cualquier jugador para armar tu cola privada de prioridad.
+                </p>
+              ) : (
+                queuedPlayers.map((qp, idx) => {
+                  const blocked = importLimitReached && qp.estatus === 'Importado';
+                  return (
+                    <div
+                      key={qp.id}
+                      className="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs"
+                    >
+                      <span className="font-mono text-[10px] text-slate-400 w-4 shrink-0">
+                        #{idx + 1}
+                      </span>
+                      <span className="font-medium text-slate-800 dark:text-slate-200 truncate flex-1">
+                        {qp.nombre} <span className="text-[10px] text-slate-400">({qp.posicion})</span>
+                      </span>
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => onMoveQueue(qp.id, -1)}
+                          className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-30"
+                          title="Subir prioridad"
+                        >
+                          <ArrowUp className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === queuedPlayers.length - 1}
+                          onClick={() => onMoveQueue(qp.id, 1)}
+                          className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-30"
+                          title="Bajar prioridad"
+                        >
+                          <ArrowDown className="w-3 h-3" />
+                        </button>
+                        {canPickNow && !blocked && (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmPlayer(qp)}
+                            className="px-1.5 py-0.5 rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-[10px] font-semibold"
+                          >
+                            Elegir
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onToggleQueue(qp.id)}
+                          className="p-1 rounded text-slate-400 hover:text-red-500"
+                          title="Quitar de cola"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -168,18 +326,35 @@ export function AvailablePlayersPanel({
               importLimitReached && player.estatus === 'Importado';
             const disabled = !canPickNow || blockedByImportLimit;
             const originId = resolveOriginTeamId(player.equipo_origen);
+            const inQueue = queueSet.has(player.id);
+            const statsLine = formatPlayerStatsLine(player);
 
             return (
               <div
                 key={player.id}
-                className={`px-4 py-3 flex items-center justify-between gap-3 transition-colors ${
+                className={`px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors ${
                   blockedByImportLimit
                     ? 'opacity-50 bg-slate-50/50 dark:bg-slate-950/30'
                     : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                 }`}
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onToggleQueue(player.id)}
+                  title={inQueue ? 'Quitar de Mi Cola' : 'Agregar a Mi Cola'}
+                  className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+                >
+                  <Star
+                    className={`w-4 h-4 ${
+                      inQueue
+                        ? 'text-amber-500 fill-amber-500'
+                        : 'text-slate-300 dark:text-slate-600'
+                    }`}
+                  />
+                </button>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
                       {player.nombre}
                     </span>
@@ -200,6 +375,14 @@ export function AvailablePlayersPanel({
                     {originId && <TeamLogo teamId={originId} size="xs" />}
                     <span className="truncate">{player.equipo_origen}</span>
                   </div>
+                  {statsLine && (
+                    <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      {statsLine}
+                      {player.stats?.season === '2025-26' && (
+                        <span className="ml-1 text-[10px] text-slate-400">(25-26)</span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <button
@@ -237,6 +420,11 @@ export function AvailablePlayersPanel({
                 {confirmPlayer.posicion} · {confirmPlayer.equipo_origen} ·{' '}
                 <strong>{confirmPlayer.estatus}</strong>
               </p>
+              {formatPlayerStatsLine(confirmPlayer) && (
+                <p className="font-mono text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  {formatPlayerStatsLine(confirmPlayer)}
+                </p>
+              )}
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <TeamLogo teamId={currentSlot.teamId} size="md" />
                 <span>
